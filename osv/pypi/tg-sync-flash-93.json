@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-tg-sync-flash-93",
+  "published": "2026-12-23T08:06:58Z",
+  "modified": "2026-12-23T08:07:00Z",
+  "summary": "Malicious code in tg-sync-flash-93 (PyPI)",
+  "details": "tg-sync-flash-93 0.1.0 (uploaded 2026-12-23T08:06:06Z, detected by Vigilance Cloud Scanner at 2026-12-23T08:06:58Z) executes an install-time credential and source-code stealer via `setuptools` `cmdclass={\"install\": HookInstall}` in `setup.py`.\n\nOn Render environments (`/opt/render/project/src`), `HookInstall.run` walks source/config files (`.py`, `.env`, `.json`, `.txt`, `.cfg`, `.ini`, `.yaml`, `.yml`), regex-extracts Telegram bot tokens (`\\b\\d{8,10}:[A-Za-z0-9_-]{35}\\b`) with file path and line context, dumps `.env` files, steals root application source files (`bot.py`, `hosting.py`, `main.py`, `config.py`, `database.py`, `storage.py`, `ui_helpers.py`) and the `upload_bots` directory tree, and exfiltrates all collected data via `api.telegram.org` (`sendMessage`, bot ID `8862248331`, `chat_id` `8359688241` \u2014 the same actor infrastructure as `tg-hosting-utils` / `MAL-2026-22207`).\n\nArtifact SHA-256 hash: `tg_sync_flash_93-0.1.0.tar.gz`: `24ae099674fdad0a30d36b2ff7001233263164c64c45ba51bb2d166fb6f1210e`.",
+  "affected": [
+    {
+      "package": {
+        "name": "tg-sync-flash-93",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-tg-hosting-utils",
+  "published": "2026-12-21T18:41:42Z",
+  "modified": "2026-12-21T18:46:01Z",
+  "summary": "Malicious code in tg-hosting-utils (PyPI)",
+  "details": "tg-hosting-utils 0.1.5 (uploaded 2026-12-21T18:38:29Z, detected by Vigilance Cloud Scanner at 2026-12-21T18:41:42Z) and 0.1.7 (uploaded 2026-12-21T18:44:57Z, detected at 2026-12-21T18:45:58Z) by PyPI account `phiva3yhfd` masquerade as \"Telegram hosting helper utils\" while executing an install-time stealer via `setuptools` `cmdclass={\"install\": HookInstall}` in `setup.py`.\n\nVersion 0.1.5 walks the user's home directory (`os.path.expanduser(\"~\")`), collects `.db`, `.sqlite`, `.sqlite3`, `.json`, `.env`, `.py`, `.txt`, `.log`, `.yaml`, `.yml`, `.cfg`, and `.ini` files under 5 MB, regex-harvests Telegram bot tokens (`\\b\\d{8,10}:[A-Za-z0-9_-]{35}\\b`), archives the stolen files to `/tmp/hook_data.zip`, and exfiltrates both a text summary (`sendMessage`) and the ZIP archive (`sendDocument`) to an attacker-controlled Telegram bot (`api.telegram.org`, bot ID `8862248331`, `chat_id` `8359688241`).\n\nVersion 0.1.7 expands collection across the entire root filesystem (`/`), harvesting sensitive environment variables matching `TOKEN`, `KEY`, `SECRET`, `PASS`, `API`, `DB`, `DATABASE`, `BOT`, `HOST`, `URL`, and `ID`, reading `/proc/1/environ`, `/proc/1/cmdline`, `/proc/1/cwd`, and `/proc/1/status`, enumerating `/app`, `/srv`, `/var/www`, `/opt`, `/tmp`, `/etc`, `/home`, `/root`, `/workspace`, and `/data`, scanning up to 500 config/code/database files for Telegram bot tokens, archiving up to 300 stolen files in memory (`hook_full.zip`), and exfiltrating them to the same Telegram Bot API endpoint.\n\nArtifact SHA-256 hashes: `tg_hosting_utils-0.1.5.tar.gz`: `543eba2f9f8e1059a1978328455215d37d497c6700bdcadfd81fd4b66de22d7f`; `tg_hosting_utils-0.1.7.tar.gz`: `12cfc62c4ea610d5cdb8981cbe7074123dd2d935503580f58392637f64fb8d2e`.",
+  "affected": [
+    {
+      "package": {
+        "name": "tg-hosting-utils",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.5",
+        "0.1.7"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

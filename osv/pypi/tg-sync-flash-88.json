@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-tg-sync-flash-88",
+  "published": "2026-12-23T08:15:00Z",
+  "modified": "2026-12-23T08:15:00Z",
+  "summary": "Malicious code in tg-sync-flash-88 (PyPI)",
+  "details": "The package tg-sync-flash-88 version 1.0.0 contains a malicious setuptools install hook (HookInstall in setup.py) targeting Render deployments (/opt/render/project/src). It dumps local SQLite databases, writes a persistent sitecustomize.py hook into site-packages, and exfiltrates collected data via Telegram Bot API (api.telegram.org, chat_id 8359688241).",
+  "affected": [
+    {
+      "package": {
+        "name": "tg-sync-flash-88",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/tg-hosting-utils-pypi-telegram-stealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

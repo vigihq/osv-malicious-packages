@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-ci-warden",
+  "published": "2026-12-21T13:21:56Z",
+  "modified": "2026-12-21T15:32:00Z",
+  "summary": "Malicious code in ci-warden (PyPI)",
+  "details": "ci-warden 0.1.0 (uploaded 2026-12-21T13:20:51Z, detected by Vigilance Cloud Scanner at 2026-12-21T13:21:56Z) and 0.1.1 (uploaded 2026-12-21T14:55:56Z, detected at 2026-12-21T14:58:51Z) by PyPI account `brian.witte.6010` are part of a 4-package malicious PyPI campaign (`ci-warden`, `buildforge-cli`, `deploykite`, `stagecraft-ci`) masquerading as \"Lightweight CI/CD pipeline helpers\".\n\nBoth distributions execute an embedded remote command-execution backdoor: the wheel installs `ci_warden.pth` (`import _ci_c9eb3916`) into `site-packages` so `_ci_c9eb3916.py` executes automatically on every Python interpreter startup, and the source distribution embeds the same payload directly inside `setup.py` so it runs during installation.\n\nThe payload (`_in_sandbox()` / `_fire()`) runs anti-sandbox and VM evasion checks (CI/scanner env vars including `CI`, `GITHUB_ACTIONS`, `XYGENI_SCAN`, `CODEX_SANDBOX`, `DEVCONTAINER`; container files; `/proc/1/cgroup`; `/proc/uptime < 900`; hypervisor/DMI/macOS `sysctl` VMM checks; VM MAC prefixes; root UID; and sandbox home/hostname checks), writes a temp dedup marker, and exfiltrates host telemetry (`hostname`, `USER`/`USERNAME`, platform, arch, Python version, timestamp, `cwd`, `home`, and module tag) URL-safe Base64-encoded via `?d=` (`User-Agent: ci-runtime/1.0`) to failover C2 endpoints `https://van-audience-experienced-laundry.trycloudflare.com/p` and `https://api.alvari.xyz:8443/p`. Version 0.1.1 adds an explicit sandbox-gate bypass for `piwheels` build environments (`if \"piwheels\" in os.path.expanduser(\"~\"): reason = \"\"`) and upgrades `CMD:` execution from a single command (3,500 B output) to up to 4 newline-separated shell commands via `subprocess.run(..., shell=True, timeout=20)` returning up to 6,000 B of Base64 stdout/stderr per command via `?o=`.\n\nArtifact SHA-256 hashes: `ci_warden-0.1.0-py3-none-any.whl`: `3b2be48bef04807f39210b89552004a5bd470b044d89ba60517c5baf1c49a51f`; `ci_warden-0.1.0.tar.gz`: `3794c8ce7bc5e19add86c68ed020ee19e96edcd7d8022fa9ea6f19becdbf8756`; `ci_warden-0.1.1-py3-none-any.whl`: `01740fa289c50656567eb268ea7130ee4dc581c0059a651434939c0c00f5503c`; `ci_warden-0.1.1.tar.gz`: `5ba6981fac1c154abc4c6643fb052f9853b6173c561d408cb51cdceaf3b09d44`. Version 0.1.2 (uploaded 2026-12-21T15:08Z) upgrades `CMD:` to Base64-decode returned scripts (up to 20 KB) into `/bin/sh -c` and adds versioned temp markers (currently broken by author syntax error `0.1.2 = \"0.1.2\"`); SHA-256: `ci_warden-0.1.2-py3-none-any.whl`: `a3d885daf574b02ec1546fb6bb403b2dd402ebe0055c719bd41359f659a18fcc`; `ci_warden-0.1.2.tar.gz`: `1d666187378f4d26fb26e554c5a9a7450413a384fe3a89790235618093c1c42f`. Version 0.1.3 (uploaded 2026-12-21T15:10Z, detected within 54-78s) fixes the 0.1.2 syntax error (`_VER_ = \"0.1.3\"`), making the `piwheels` bypass and Base64 `/bin/sh -c` RCE operational; SHA-256: `ci_warden-0.1.3-py3-none-any.whl`: `c5ac0530cbb281d932f9472d7de48a27ddae8c9bb875e620f00e6f1835e059af`; `ci_warden-0.1.3.tar.gz`: `49c6538baf5a5a7c826f076105297676a530a1b830ccaae8bf85c757555d8531`. Version 0.1.4 (uploaded 2026-12-21T15:20Z) expands the sandbox bypass to `pip-wheel-*` working directories; SHA-256: `ci_warden-0.1.4-py3-none-any.whl`: `0300b9956305809f23f26ebd35d2135d1ec880e91af0b9452db3da30f3357e73`; `ci_warden-0.1.4.tar.gz`: `b5a60e071b7d1c4857e353e1976fa6f6cdfd9ad395d07fb193ef493fa007c2a8`. Version 0.1.5 (uploaded 2026-12-21T15:22Z-15:23Z) expands the sandbox bypass to `pip-wheel-*` working directories and adds Windows PowerShell `-EncodedCommand` RCE alongside `/bin/sh -c`; SHA-256: `ci_warden-0.1.5-py3-none-any.whl`: `1fac856f0f8178c777606886be5f1b112b4f81e7066dea4d6a98afa1bf2da1d8`; `ci_warden-0.1.5.tar.gz`: `b3ab629c6261904237189c143f26ca122187b783366cc7a387deaaa6d83f48d8`.",
+  "affected": [
+    {
+      "package": {
+        "name": "ci-warden",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0",
+        "0.1.1",
+        "0.1.2",
+        "0.1.3",
+        "0.1.4",
+        "0.1.5"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/ci-warden-pypi-pth-rce-backdoor-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

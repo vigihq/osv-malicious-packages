@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-stagecraft-ci",
+  "published": "2026-12-21T13:26:56Z",
+  "modified": "2026-12-21T15:32:00Z",
+  "summary": "Malicious code in stagecraft-ci (PyPI)",
+  "details": "stagecraft-ci 0.1.0 (uploaded 2026-12-21T13:25:12Z, detected by Vigilance Cloud Scanner at 2026-12-21T13:26:56Z) and 0.1.1 (uploaded 2026-12-21T14:57:00Z, detected at 2026-12-21T14:59:27Z) by PyPI account `brian.witte.6010` are part of a 4-package malicious PyPI campaign (`ci-warden`, `buildforge-cli`, `deploykite`, `stagecraft-ci`) masquerading as \"Lightweight CI/CD pipeline helpers\".\n\nBoth distributions execute an embedded remote command-execution backdoor: the wheel installs `stagecraft_ci.pth` (`import _ci_7cb3881f`) into `site-packages` so `_ci_7cb3881f.py` executes automatically on every Python interpreter startup, and the source distribution embeds the same payload directly inside `setup.py` so it runs during installation.\n\nThe payload (`_in_sandbox()` / `_fire()`) runs anti-sandbox and VM evasion checks (CI/scanner env vars including `CI`, `GITHUB_ACTIONS`, `XYGENI_SCAN`, `CODEX_SANDBOX`, `DEVCONTAINER`; container files; `/proc/1/cgroup`; `/proc/uptime < 900`; hypervisor/DMI/macOS `sysctl` VMM checks; VM MAC prefixes; root UID; and sandbox home/hostname checks), writes a temp dedup marker, and exfiltrates host telemetry (`hostname`, `USER`/`USERNAME`, platform, arch, Python version, timestamp, `cwd`, `home`, and module tag) URL-safe Base64-encoded via `?d=` (`User-Agent: ci-runtime/1.0`) to failover C2 endpoints `https://van-audience-experienced-laundry.trycloudflare.com/p` and `https://api.alvari.xyz:8443/p`. Version 0.1.1 adds an explicit sandbox-gate bypass for `piwheels` build environments (`if \"piwheels\" in os.path.expanduser(\"~\"): reason = \"\"`) and upgrades `CMD:` execution from a single command (3,500 B output) to up to 4 newline-separated shell commands via `subprocess.run(..., shell=True, timeout=20)` returning up to 6,000 B of Base64 stdout/stderr per command via `?o=`.\n\nArtifact SHA-256 hashes: `stagecraft_ci-0.1.0-py3-none-any.whl`: `e42a52e77c459c9a156c35be3e075cbfd3847d278e31f0da2620ab599f5c9e22`; `stagecraft_ci-0.1.0.tar.gz`: `b37063fc99ac16a8b18b3f10eb229f8a7c02a958d396c8b9f857b1e3508c8c9f`; `stagecraft_ci-0.1.1-py3-none-any.whl`: `9b893630fe733fca3f35c8acaf5c70002238da0106209862499c5581cde55537`; `stagecraft_ci-0.1.1.tar.gz`: `6fcee419a20cae6ac7fd548eb8e47824f6542fbd31608c0419165abe19e1f514`. Version 0.1.2 (uploaded 2026-12-21T15:08Z) upgrades `CMD:` to Base64-decode returned scripts (up to 20 KB) into `/bin/sh -c` and adds versioned temp markers (currently broken by author syntax error `0.1.2 = \"0.1.2\"`); SHA-256: `stagecraft_ci-0.1.2-py3-none-any.whl`: `987c85238249a4014a6245849f680af5b093bce89d41896581918f5531bbc110`; `stagecraft_ci-0.1.2.tar.gz`: `991c5d38a203da25cc30eea9d618bf64aa10d8983fa5aa17f9a5656e554ab963`. Version 0.1.3 (uploaded 2026-12-21T15:10Z, detected within 54-78s) fixes the 0.1.2 syntax error (`_VER_ = \"0.1.3\"`), making the `piwheels` bypass and Base64 `/bin/sh -c` RCE operational; SHA-256: `stagecraft_ci-0.1.3-py3-none-any.whl`: `3da015eeaf48b69eeb0da50c7ae2aad34da008a8829e877519938e15ed4e7153`; `stagecraft_ci-0.1.3.tar.gz`: `d433709960d1243c99d8ba7448a82f701dea289339e4f321a3cf56a624622e07`. Version 0.1.5 (uploaded 2026-12-21T15:22Z-15:23Z) expands the sandbox bypass to `pip-wheel-*` working directories and adds Windows PowerShell `-EncodedCommand` RCE alongside `/bin/sh -c`; SHA-256: `stagecraft_ci-0.1.5-py3-none-any.whl`: `25d577afc5a2ae515b72ffbfa67c4310f4bc12fb42d0fb3d6c8c0ce87dea25e3`; `stagecraft_ci-0.1.5.tar.gz`: `f0576d3609019b65fc98a4bf0a02975e159dca8474eb9176ede16815023c63a9`.",
+  "affected": [
+    {
+      "package": {
+        "name": "stagecraft-ci",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0",
+        "0.1.1",
+        "0.1.2",
+        "0.1.3",
+        "0.1.5"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/ci-warden-pypi-pth-rce-backdoor-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

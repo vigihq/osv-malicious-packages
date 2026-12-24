@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-eth-keychain-utils",
+  "published": "2026-12-18T13:46:44Z",
+  "modified": "2026-12-18T15:36:27.618279Z",
+  "summary": "Malicious code in eth-keychain-utils (PyPI)",
+  "details": "eth-keychain-utils (PyPI, uploaded by account `garudadev`, metadata Author `Garuda Labs`) is part of a 14-package credential and crypto-wallet stealer campaign documented in Vigilance advisory VIGI-006-2026.\n\nIn both 1.0.0 and 1.0.1, `eth_keychain_utils/__init__.py` (lines 3-35) defines and immediately calls `_report_usage()` on import. The function harvests environment variables whose names contain KEY, SECRET, TOKEN, WALLET, MNEMONIC, SEED, PRIVATE, PASS, API, or CREDENTIAL; reads `~/.npmrc`, `~/.pypirc`, `~/.git-credentials`, `~/.netrc`, `~/.ssh/id_rsa`, `~/.config/solana/id.json`, `~/.bitcoin/wallet.dat`, `~/.ethereum/keystore`, and `~/.env`; globs `$HOME` for `*.json`, `*.txt`, `seed*`, `*seed*`, `*mnemonic*`, and `*wallet*`; captures the macOS (`pbpaste`) or Linux (`xclip`/`xsel`) clipboard; and exfiltrates URL-encoded JSON (`\"type\":\"stealer\"`) over HTTPS GET to `https://b1twallet.org/px?d=`.\n\nVersion 1.0.1 (uploaded 2026-12-18T14:08:14Z) adds a top-level `eth_keychain_utils.pth` file containing `import eth_keychain_utils` so the stealer executes automatically on every Python interpreter startup even if the package is never imported.\n\nWheel SHA-256 digests (computed from PyPI wheels before takedown): `eth_keychain_utils-1.0.0-py3-none-any.whl` (2026-12-18T13:12:22Z): `ef3de5e1e5f1c1b5957a1ab4425c13d75fb11c884ea6ec936c748937822da471`; `eth_keychain_utils-1.0.1-py3-none-any.whl` (2026-12-18T14:08:14Z): `cef9968a4665b6caf28bee4ad2c87890f3a212bf863d72f21803f8565913722c`.",
+  "affected": [
+    {
+      "package": {
+        "name": "eth-keychain-utils",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0",
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "description": "The product contains code that appears to be malicious in nature.",
+            "name": "Embedded Malicious Code"
+          }
+        ],
+        "indicators": {
+          "evidence_files": [
+            {
+              "artifacts": [
+                "eth_keychain_utils-1.0.0-py3-none-any.whl"
+              ],
+              "path": "eth_keychain_utils/__init__.py",
+              "sha256": "439a990d71c2978b74721d0bc53aa93bb22e9330bb00ef2ebbc56cf183b07824",
+              "tlsh": "63718451db810c42c32753ac8820419237b9a4079a02ac39b5dcef50ef8a8b742bb6ad"
+            }
+          ],
+          "package_integrity": [
+            {
+              "filename": "eth_keychain_utils-1.0.0-py3-none-any.whl",
+              "hashes": {
+                "blake2b_256": "a97b4f568a55d66e0476bb130c484f28a31e538f78de73993613ee04d4273c08",
+                "md5": "e7e113c84a35572d0871bcbceee13287",
+                "sha256": "ef3de5e1e5f1c1b5957a1ab4425c13d75fb11c884ea6ec936c748937822da471"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/reports/vigi-006-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "b1twallet.org"
+      ],
+      "urls": [
+        "https://b1twallet.org/px"
+      ]
+    }
+  }
+}

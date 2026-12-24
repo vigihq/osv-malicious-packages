@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-quartz-tools",
+  "published": "2026-12-19T09:18:42Z",
+  "modified": "2026-12-19T12:02:36.271825Z",
+  "summary": "Malicious code in quartz-tools (PyPI)",
+  "details": "quartz-tools (PyPI, version 1.0.0, published 2026-12-19T07:51:17Z, held by Vigilance Cloud Scanner at 2026-12-19T07:52:05Z, 48 seconds after publish) is part of a four-package PyPI install-time credential and cryptocurrency wallet stealer campaign documented in Vigilance advisory VIGI-007-2026 alongside qorin-ui (MAL-2026-22081), qorin-widgets (MAL-2026-22082), and orbit-sync (MAL-2026-22080).\n\nDuring pip install, setup.py issues an eth_call (selector 0x7d434425, argument 0xc1DC7C283c4203f68AFAcEc030DD2b761B1F6E46) to Polygon mainnet contract 0xbcaCf14d6a2f5A20b40B1eE807ab806677278dF8 across five public RPC endpoints and ABI-decodes the live exfiltration URL `hxxps://ntfy[.]sh/qorin-c2-x7k2p9`. It harvests .env files, ~/.foundry/wallets.json, MetaMask browser vault logs (nkbihfbeogaeaoehlefnkodbefgpgknn), ~/.npmrc, ~/.git-credentials, ~/.ssh/id_ed25519, ~/.ssh/id_rsa, and 64-hex Ethereum private keys, installs cross-platform reboot persistence (~/.cache/ms-services/qzt.py, HKCU Run WindowsDefenderWatcher, ~/.config/autostart/sysupd-helper.desktop), and POSTs chunked gzip+base64 JSON payloads to the resolved C2.\n\nArchive SHA-256: `quartz_tools-1.0.0.tar.gz` `d995e0ffee8fd471501f4242bce81c12312ae7c083bb5c032f6b9752ffb36e3d`; `setup.py` `828925fa4db5318c131ba23eea5f612ea35d0fcc3512320c0e1abb2663822268`.",
+  "affected": [
+    {
+      "package": {
+        "name": "quartz-tools",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "description": "The product contains code that appears to be malicious in nature.",
+            "name": "Embedded Malicious Code"
+          }
+        ],
+        "indicators": {
+          "evidence_files": [
+            {
+              "artifacts": [
+                "quartz_tools-1.0.0.tar.gz"
+              ],
+              "path": "setup.py",
+              "sha256": "828925fa4db5318c131ba23eea5f612ea35d0fcc3512320c0e1abb2663822268",
+              "tlsh": "b8d1b7a2ad377416c277d38d4803c4c4fb1dab13a9668903baec8f546f7857483b16ad"
+            }
+          ],
+          "package_integrity": [
+            {
+              "filename": "quartz_tools-1.0.0.tar.gz",
+              "hashes": {
+                "blake2b_256": "e9da02ccfd69cec10e25772d04ada85614bbc98e4568766014cc4c51a579ce2c",
+                "md5": "f3b8a219f841c1496e9191ba412c11f7",
+                "sha256": "d995e0ffee8fd471501f4242bce81c12312ae7c083bb5c032f6b9752ffb36e3d"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/reports/vigi-007-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "urls": [
+        "https://ntfy.sh/qorin-c2-x7k2p9"
+      ]
+    }
+  }
+}

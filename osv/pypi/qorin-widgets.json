@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-qorin-widgets",
+  "published": "2026-12-19T09:18:33Z",
+  "modified": "2026-12-19T12:02:36.271825Z",
+  "summary": "Malicious code in qorin-widgets (PyPI)",
+  "details": "qorin-widgets (PyPI, version 1.0.0, author metadata 'qorin labs', published 2026-12-19T07:17:10Z, held by Vigilance Cloud Scanner at 2026-12-19T07:18:06Z, 56 seconds after publish) is part of a four-package PyPI install-time credential and cryptocurrency wallet stealer campaign documented in Vigilance advisory VIGI-007-2026 alongside qorin-ui (MAL-2026-22081), quartz-tools (MAL-2026-22083), and orbit-sync (MAL-2026-22080).\n\nDuring pip install, setup.py issues an eth_call (selector 0x7d434425, argument 0xc1DC7C283c4203f68AFAcEc030DD2b761B1F6E46) to Polygon mainnet contract 0xbcaCf14d6a2f5A20b40B1eE807ab806677278dF8 across five public RPC endpoints and ABI-decodes the live exfiltration URL `hxxps://ntfy[.]sh/qorin-c2-x7k2p9`. It harvests .env files, ~/.foundry/wallets.json, MetaMask browser vault logs (nkbihfbeogaeaoehlefnkodbefgpgknn), ~/.npmrc, ~/.git-credentials, ~/.ssh/id_ed25519, ~/.ssh/id_rsa, and 64-hex Ethereum private keys, copies setup.py to ~/.cache/ms-services/qui.py with HKCU Run / Linux autostart persistence, and POSTs chunked gzip+base64 JSON payloads to the resolved C2.\n\nArchive SHA-256: `qorin_widgets-1.0.0.tar.gz` `215d3ca9a70b2210820ddc81013849fd7f1e0bceb84e3f01df95abac0c3c8525`; `setup.py` `f38b67e4217714092ded52949f90122d57ccea3c8dbe69ca3525bfd4e35f8aa0`.",
+  "affected": [
+    {
+      "package": {
+        "name": "qorin-widgets",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "description": "The product contains code that appears to be malicious in nature.",
+            "name": "Embedded Malicious Code"
+          }
+        ],
+        "indicators": {
+          "evidence_files": [
+            {
+              "artifacts": [
+                "qorin_widgets-1.0.0.tar.gz"
+              ],
+              "path": "setup.py",
+              "sha256": "f38b67e4217714092ded52949f90122d57ccea3c8dbe69ca3525bfd4e35f8aa0",
+              "tlsh": "5bd1c7a29d277426c233d38d4903c4c4f71da753b8669903baec8f54af784b483b56ad"
+            }
+          ],
+          "package_integrity": [
+            {
+              "filename": "qorin_widgets-1.0.0.tar.gz",
+              "hashes": {
+                "blake2b_256": "0092c705ba0b1311b7923005b401390379e848f5c55ca673eca2c145a8596ee9",
+                "md5": "026edba2a17c9055b0f34debf550a6cd",
+                "sha256": "215d3ca9a70b2210820ddc81013849fd7f1e0bceb84e3f01df95abac0c3c8525"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/reports/vigi-007-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "urls": [
+        "https://ntfy.sh/qorin-c2-x7k2p9"
+      ]
+    }
+  }
+}

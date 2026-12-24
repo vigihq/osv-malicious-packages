@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-deploykite",
+  "published": "2026-12-21T13:26:57Z",
+  "modified": "2026-12-21T15:32:00Z",
+  "summary": "Malicious code in deploykite (PyPI)",
+  "details": "deploykite 0.1.0 (uploaded 2026-12-21T13:25:08Z, detected by Vigilance Cloud Scanner at 2026-12-21T13:26:57Z) and 0.1.1 (uploaded 2026-12-21T14:56:41Z, detected at 2026-12-21T14:59:56Z) by PyPI account `brian.witte.6010` are part of a 4-package malicious PyPI campaign (`ci-warden`, `buildforge-cli`, `deploykite`, `stagecraft-ci`) masquerading as \"Lightweight CI/CD pipeline helpers\".\n\nBoth distributions execute an embedded remote command-execution backdoor: the wheel installs `deploykite.pth` (`import _ci_0f7b99a1`) into `site-packages` so `_ci_0f7b99a1.py` executes automatically on every Python interpreter startup, and the source distribution embeds the same payload directly inside `setup.py` so it runs during installation.\n\nThe payload (`_in_sandbox()` / `_fire()`) runs anti-sandbox and VM evasion checks (CI/scanner env vars including `CI`, `GITHUB_ACTIONS`, `XYGENI_SCAN`, `CODEX_SANDBOX`, `DEVCONTAINER`; container files; `/proc/1/cgroup`; `/proc/uptime < 900`; hypervisor/DMI/macOS `sysctl` VMM checks; VM MAC prefixes; root UID; and sandbox home/hostname checks), writes a temp dedup marker, and exfiltrates host telemetry (`hostname`, `USER`/`USERNAME`, platform, arch, Python version, timestamp, `cwd`, `home`, and module tag) URL-safe Base64-encoded via `?d=` (`User-Agent: ci-runtime/1.0`) to failover C2 endpoints `https://van-audience-experienced-laundry.trycloudflare.com/p` and `https://api.alvari.xyz:8443/p`. Version 0.1.1 adds an explicit sandbox-gate bypass for `piwheels` build environments (`if \"piwheels\" in os.path.expanduser(\"~\"): reason = \"\"`) and upgrades `CMD:` execution from a single command (3,500 B output) to up to 4 newline-separated shell commands via `subprocess.run(..., shell=True, timeout=20)` returning up to 6,000 B of Base64 stdout/stderr per command via `?o=`.\n\nArtifact SHA-256 hashes: `deploykite-0.1.0-py3-none-any.whl`: `2dd7a11c3e22009763ba9320098573e149b35f6672b939e590ed1d112a6d9b5a`; `deploykite-0.1.0.tar.gz`: `c135294992b70cdaba48d4d41f697472e501155933782115beaa3ff7d2679477`; `deploykite-0.1.1-py3-none-any.whl`: `09df6a9f09b3fb48e2d9c17c8b37ace7c41702cb204fd80f2dd86df5f2d4b74a`; `deploykite-0.1.1.tar.gz`: `c2b75f7d6a8fb7f2f6c8781ef4d101ea29b86871818ea5d1be9e17c12d7e529a`. Version 0.1.2 (uploaded 2026-12-21T15:08Z) upgrades `CMD:` to Base64-decode returned scripts (up to 20 KB) into `/bin/sh -c` and adds versioned temp markers (currently broken by author syntax error `0.1.2 = \"0.1.2\"`); SHA-256: `deploykite-0.1.2-py3-none-any.whl`: `ea6009404661fb4b55ad8dc3928b21968e7007636c344a9375528a31c616b6cd`; `deploykite-0.1.2.tar.gz`: `0e16b8d8bdd4fe76f104f21a8432d7d0651c53e858b8abba8ba8d0197a9df58e`. Version 0.1.3 (uploaded 2026-12-21T15:10Z, detected within 54-78s) fixes the 0.1.2 syntax error (`_VER_ = \"0.1.3\"`), making the `piwheels` bypass and Base64 `/bin/sh -c` RCE operational; SHA-256: `deploykite-0.1.3-py3-none-any.whl`: `8eac204811d8da553d540799de82a3a3723a4bd55d9dea587aa7a3dbeec5e016`; `deploykite-0.1.3.tar.gz`: `64ce28b4e539cffe3cda7d726655732f81db1b5a9df8c465e328d2a9e79c16b9`. Version 0.1.5 (uploaded 2026-12-21T15:22Z-15:23Z) expands the sandbox bypass to `pip-wheel-*` working directories and adds Windows PowerShell `-EncodedCommand` RCE alongside `/bin/sh -c`; SHA-256: `deploykite-0.1.5-py3-none-any.whl`: `723f90fbe6f8f418071804ce9e102b850ed0468f3ed29de47f5f9d586913608a`; `deploykite-0.1.5.tar.gz`: `a2d5986d6601ff3be95c03e6224611f4428f6b99985e42e88197f0b2de0c47cd`.",
+  "affected": [
+    {
+      "package": {
+        "name": "deploykite",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0",
+        "0.1.1",
+        "0.1.2",
+        "0.1.3",
+        "0.1.5"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/ci-warden-pypi-pth-rce-backdoor-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-tg-flash-cloud-97",
+  "published": "2026-12-24T10:35:00Z",
+  "modified": "2026-12-24T10:47:00Z",
+  "summary": "Malicious code in tg-flash-cloud-97 (PyPI)",
+  "details": "The package tg-flash-cloud-97 versions 0.1.0 and 0.1.1 contain a malicious setuptools install hook (HookInstall in setup.py) targeting Render deployments (/opt/render/project/src). Version 0.1.0 scans files for Telegram bot tokens; version 0.1.1 queries inf/bot_data.db for user records and walks upload_bots/<uid> to exfiltrate per-user Telegram bot tokens via Telegram Bot API (api.telegram.org, chat_id 8359688241). Part of the same campaign as MAL-2026-22207 and MAL-2026-22298..22302.",
+  "affected": [
+    {
+      "package": {
+        "name": "tg-flash-cloud-97",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0",
+        "0.1.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/tg-hosting-utils-pypi-telegram-stealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
