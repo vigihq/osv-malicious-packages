@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-npm-ip-simple-helper",
+  "published": "2026-12-24T12:04:56Z",
+  "modified": "2026-12-24T15:56:00Z",
+  "summary": "Malicious code in ip-simple-helper (npm)",
+  "details": "The npm package ip-simple-helper (version(s) 1.0.0, published by account asdfsw2026) is part of a staged dependency-confusion campaign across eight npm packages. Its package.json defines a postinstall script running index.js, which sends an HTTP GET beacon to http://abc.11-00.top/ip-probe with the package name and version so the remote endpoint logs the install host source IP and timestamp. The archive ships a DISCLOSURE text file labeling the behavior dual-use.",
+  "affected": [
+    {
+      "package": {
+        "name": "ip-simple-helper",
+        "ecosystem": "npm"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/mtsso-npm-dependency-confusion-2026"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "abc.11-00.top"
+      ],
+      "urls": [
+        "http://abc.11-00.top/ip-probe?src=ip-simple-helper&v=1.0.0"
+      ]
+    }
+  },
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

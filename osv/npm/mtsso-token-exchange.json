@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-npm-mtsso-token-exchange",
+  "published": "2026-12-24T12:13:54Z",
+  "modified": "2026-12-24T15:56:00Z",
+  "summary": "Malicious code in mtsso-token-exchange (npm)",
+  "details": "The npm package mtsso-token-exchange (version(s) 1.0.0, 3.4.0, 99.0.0, published by account asdfsw2026) is part of a staged dependency-confusion campaign across eight npm packages. Its package.json defines a postinstall script running index.js, which sends an HTTP GET beacon to http://abc.11-00.top/ip-probe with the package name and version so the remote endpoint logs the install host source IP and timestamp. The archive ships a DISCLOSURE text file labeling the behavior dual-use.",
+  "affected": [
+    {
+      "package": {
+        "name": "mtsso-token-exchange",
+        "ecosystem": "npm"
+      },
+      "versions": [
+        "1.0.0",
+        "3.4.0",
+        "99.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/mtsso-npm-dependency-confusion-2026"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "abc.11-00.top"
+      ],
+      "urls": [
+        "http://abc.11-00.top/ip-probe?src=mtsso-token-exchange&v=1.0.0"
+      ]
+    }
+  },
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
