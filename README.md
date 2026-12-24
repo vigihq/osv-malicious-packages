@@ -20,12 +20,16 @@ osv/
   pypi/
 ```
 
-## Contact and Corrections
+## No Warranty & Corrections
+
+Reports in this repository are provided as-is in good faith for defensive security research, without warranty of any kind (see [LICENSE](./LICENSE), Section 4).
+For corrections, false positive reports, or maintainer inquiries, email `research@vigihq.com` with the package name and version.
+
+## Contact
 
 - Security research and feed operations: `research@vigihq.com`
 - Website: [https://vigihq.com](https://vigihq.com)
-- False positive or retraction inquiries: email `research@vigihq.com` with the package name and version.
 
 ## License
 
-All OSV reports in this repository are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) for unrestricted consumption by OpenSSF, OSV, and ecosystem defenders.
+All OSV reports in this repository are dedicated to the public domain under [CC0 1.0 Universal](./LICENSE) ([creativecommons.org/publicdomain/zero/1.0](https://creativecommons.org/publicdomain/zero/1.0/)) for unrestricted consumption by OpenSSF, OSV, and ecosystem defenders.
