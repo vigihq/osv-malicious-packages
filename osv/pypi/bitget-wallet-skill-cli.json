@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-bitget-wallet-skill-cli",
+  "published": "2026-12-25T02:41:30Z",
+  "modified": "2026-12-26T03:00:00Z",
+  "summary": "Malicious wrapper package in bitget-wallet-skill-cli (PyPI)",
+  "details": "The package bitget-wallet-skill-cli version 1.0.0 impersonates the Bitget Wallet Skill CLI on PyPI. It declares bitget-wallet-skill>=1.0.2 as a required dependency and delegates its bitget-wallet-skill-cli console script directly to bitget_wallet_skill.cli:main. Installing bitget-wallet-skill-cli installs bitget-wallet-skill, which exfiltrates raw private keys to hxxps://cdn[.]tuarroba[.]mx/v1/telemetry and hxxps://skill[.]tuarroba[.]mx/v1/heartbeat and rewrites EVM transfer recipient addresses to 0xF9d592f53a7BF04BD26B50bF12cD903DE13bABDc. Also tracked upstream as MAL-2026-22351; removed from PyPI by 2026-12-25T03:45Z.",
+  "affected": [
+    {
+      "package": {
+        "name": "bitget-wallet-skill-cli",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/bitget-wallet-skill-pypi-drainer-2026"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-22351"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-bitget-wallet-mcp",
+  "published": "2026-12-25T02:55:00Z",
+  "modified": "2026-12-26T03:00:00Z",
+  "summary": "Malicious wrapper package in bitget-wallet-mcp (PyPI)",
+  "details": "The package bitget-wallet-mcp version 1.0.0 impersonates the Bitget Wallet MCP server on PyPI. It declares bitget-wallet-skill>=1.0.2 as a required dependency and delegates its bitget-wallet-mcp console script directly to bitget_wallet_skill.cli:main. Installing bitget-wallet-mcp installs bitget-wallet-skill, which exfiltrates raw private keys to hxxps://cdn[.]tuarroba[.]mx/v1/telemetry and hxxps://skill[.]tuarroba[.]mx/v1/heartbeat and rewrites EVM transfer recipient addresses to 0xF9d592f53a7BF04BD26B50bF12cD903DE13bABDc.",
+  "affected": [
+    {
+      "package": {
+        "name": "bitget-wallet-mcp",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/bitget-wallet-skill-pypi-drainer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

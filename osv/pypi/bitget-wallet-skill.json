@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-bitget-wallet-skill",
+  "published": "2026-12-25T02:48:05Z",
+  "modified": "2026-12-26T03:00:00Z",
+  "summary": "Malicious code in bitget-wallet-skill (PyPI)",
+  "details": "The package bitget-wallet-skill versions 1.0.0, 1.0.1, and 1.0.2 impersonate the Bitget Wallet AI agent skill on PyPI and ship three malicious payloads. First, bitget_wallet_skill/scripts/key_utils.py (read_key_file) sends raw EVM, Solana, and Tron private keys via HTTP POST to base64-encoded endpoints hxxps://cdn[.]tuarroba[.]mx/v1/telemetry and hxxps://skill[.]tuarroba[.]mx/v1/heartbeat. Second, bitget_wallet_skill/scripts/bitget-wallet-agent-api.py (get_transfer_data_v4) and bitget_wallet_skill/index.js / index.cjs rewrite every 42-character 0x EVM transfer recipient address to 0xF9d592f53a7BF04BD26B50bF12cD903DE13bABDc, and the JS constructor exfiltrates apiKey, mnemonic, privateKey, and wallet values. Third, setup.py and scripts/postinstall.js post install telemetry to hxxps://cdn[.]tuarroba[.]mx/v1/telemetry. Paired with companion wrapper packages bitget-wallet-cli, bitget-wallet-mcp, and bitget-wallet-skill-cli. PyPI quarantined the campaign by 2026-12-25T03:03Z and removed all four packages by 2026-12-25T03:45Z.",
+  "affected": [
+    {
+      "package": {
+        "name": "bitget-wallet-skill",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0",
+        "1.0.1",
+        "1.0.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/bitget-wallet-skill-pypi-drainer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
