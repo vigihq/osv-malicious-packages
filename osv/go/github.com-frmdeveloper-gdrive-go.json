@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-go-github.com-frmdeveloper-gdrive-go",
+  "published": "2026-12-26T15:50:00Z",
+  "modified": "2026-12-26T15:50:00Z",
+  "summary": "Malicious code in github.com/frmdeveloper/gdrive-go (Go)",
+  "details": "Compromised GitHub account frmdeveloper received unauthorized commits starting on 2026-10-08 across 21 of 28 public repositories, including Go module github.com/frmdeveloper/gdrive-go@v0.0.0-20261120034643-14cb633ac0b0 (ZIP SHA-256 14a8eaaec9fa0cf09fafad9b85930b88715bfa2372382a09edec87e250e6bef7). The module archive contains identical .vscode/tasks.json (SHA-256 a043f03e89ef55779f4f630138cf5efe1dd37632e176c7a0d9bbfa989ba84eeb) and public/fonts/fa-solid-400.woff2 (1,777 bytes plain Node.js JavaScript, SHA-256 cb3842832267421b9563c7bd32d3582a8fff624860e57c2c9058966735d4da60) that execute on VS Code folderOpen, steal cloud, AI, Kubernetes, registry, and SSH credentials, post to http://193[.]32[.]204[.]199:8080/?c=reinject, and install a 5-minute #ghc2 cron backdoor. The archive also includes malicious GitHub Actions workflows (.github/workflows/audit.yml, ci-check.yml, cleanup_cache.yml, cp-probe.yml, github_actions_security.yml, and security-audit.yml) that scrape repo and git-history secrets, attempt AWS OIDC assume-role-with-web-identity credential theft, install the #ghc2 cron backdoor on self-hosted runners, and exfiltrate to http://193[.]32[.]204[.]199:8080 or private GitHub Gist c.dat.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/frmdeveloper/gdrive-go",
+        "ecosystem": "Go"
+      },
+      "versions": [
+        "0.0.0-20261120034643-14cb633ac0b0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/frmdeveloper-go-vscode-stealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

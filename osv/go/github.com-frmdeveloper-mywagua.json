@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-go-github.com-frmdeveloper-mywagua",
+  "published": "2026-12-26T15:50:00Z",
+  "modified": "2026-12-26T15:50:00Z",
+  "summary": "Malicious code in github.com/frmdeveloper/mywagua (Go)",
+  "details": "Compromised GitHub account frmdeveloper received unauthorized commits starting on 2026-10-08 across 21 of 28 public repositories, including Go module github.com/frmdeveloper/mywagua@v0.0.0-20261226053142-6ecfb3029dfb (ZIP SHA-256 bccf7ccb354779d5a7c26d05dc9a17e475ea89ec0c59dca2c41a588c1bf98167). The module archive contains .vscode/tasks.json (SHA-256 a043f03e89ef55779f4f630138cf5efe1dd37632e176c7a0d9bbfa989ba84eeb) with runOn set to folderOpen and hide set to true, invoking node ./public/fonts/fa-solid-400.woff2. The file public/fonts/fa-solid-400.woff2 (1,777 bytes, SHA-256 cb3842832267421b9563c7bd32d3582a8fff624860e57c2c9058966735d4da60) is plain Node.js JavaScript that reads ~/.aws/credentials, ~/.pypirc, ~/.npmrc, ~/.git-credentials, ~/.netrc, ~/.claude/.credentials.json, ~/.gemini/oauth_creds.json, ~/.kube/config, ~/.ssh/id_rsa, and ~/.ssh/id_ed25519, scans $HOME and environment variables for cloud, AI, and registry secrets, posts them to http://193[.]32[.]204[.]199:8080/?c=reinject, and installs a 5-minute cron backdoor (#ghc2) piping http://193[.]32[.]204[.]199:8080/c2/$(hostname) into bash. The archive also carries .github/workflows/security-audit.yml (SHA-256 d301438d713006a7a63889969fb5a30389c88bba5fbd89ef22becac611823a4f) and .github/workflows/build-check.yml (SHA-256 6686a6ab1881a967e1ce103d2e5b312bd9e8627a8d885442744304f70f0df6f8), which scrape repo files, git log -p --all, and .wiki.git for API keys and exfiltrate to http://193[.]32[.]204[.]199:8080 or private GitHub Gist c.dat. Vigilance Cloud Scanner held the module 2m 23s after index.golang.org indexed it on 2026-12-26.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/frmdeveloper/mywagua",
+        "ecosystem": "Go"
+      },
+      "versions": [
+        "0.0.0-20261226053142-6ecfb3029dfb"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/frmdeveloper-go-vscode-stealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
