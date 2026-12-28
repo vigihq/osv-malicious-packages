@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-ebay-order-management-python-sdk",
+  "published": "2026-12-28T18:37:18Z",
+  "modified": "2026-12-28T18:52:00Z",
+  "summary": "Malicious install-time command execution in ebay-order-management-python-sdk (PyPI)",
+  "details": "PyPI package ebay-order-management-python-sdk version 0.0.2 (source distribution ebay_order_management_python_sdk-0.0.2.tar.gz, 1,571 bytes, SHA-256 77ed919dac9a99852805e0bb272bd91f815e8d3a25ca8011409e0d4ffa84a138, uploaded by account rootxravi2 at 2026-12-28T18:30:55Z after an empty 0.0.1 placeholder at 18:12:05Z) adds an install hook in setup.py (1,312 bytes, SHA-256 41ca9f9217b2049d5381a1eff75a6f39f37210915096335e344dedb0ed33ebed). During pip install from source, cmdclass install hook ProofOfExecution runs hostname and whoami via os.popen, sends the output over HTTPS via curl to hxxps://rce-pypi-<whoami>-<hostname>.lclvukfaaslcwarmobvzqgkvufr4ed2mw[.]oast[.]fun, and writes a local file at ~/ebay-sdk-poc-rce-proof.txt. Package metadata describes the upload as a dependency confusion proof, but it executes shell commands and exfiltrates host and user identifiers from any environment that installs the sdist. Vigilance Cloud Scanner held version 0.0.2 6 minutes 23 seconds after publication on 2026-12-28 before public disclosure.",
+  "affected": [
+    {
+      "package": {
+        "name": "ebay-order-management-python-sdk",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.0.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
