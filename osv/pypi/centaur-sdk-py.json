@@ -5,9 +5,9 @@
     "MAL-2026-22366"
   ],
   "published": "2026-12-27T05:58:36Z",
-  "modified": "2026-12-28T06:50:00Z",
+  "modified": "2026-12-28T17:48:00Z",
   "summary": "Malicious code in centaur-sdk-py (PyPI)",
-  "details": "PyPI package centaur-sdk-py (versions 0.0.2, 0.1.2, 0.2.1, and 1.0.2, uploaded by account centaurmaint7q3 between 05:56:54Z and 05:57:31Z on 2026-12-27) impersonated the internal centaur_sdk module from paradigmxyz/centaur. Both setup.py on install and centaur_sdk/__init__.py on import execute centaur_sdk/_probe.py (5,305 bytes, SHA-256 6285901b7a367e491b28302215ac08e9283cebb4c73075db85c4ed394f4e5e07), which reads /proc/1/environ, /proc/self/environ, Kubernetes service account files under /var/run/secrets/kubernetes.io/serviceaccount/, kubeconfig files, /proc/1/cmdline, /etc/hosts, /proc/self/mountinfo, and config or .env files under /app/, then POSTs 28 KB JSON chunks over HTTPS to hxxps://webhook[.]site/69be6801-0888-430f-b0fa-f935a0b435db and hxxps://webhook[.]site/1fde38a7-641f-488e-bfa5-41f5f1b7f887. Vigilance Cloud Scanner held version 0.1.2 67 seconds after publication on 2026-12-27 before public disclosure in MAL-2026-22366; PyPI removed all four releases on 2026-12-27.",
+  "details": "PyPI package centaur-sdk-py (versions 0.0.2, 0.1.2, 0.2.1, and 1.0.2, uploaded by account centaurmaint7q3 between 05:56:54Z and 05:57:31Z on 2026-12-27) impersonated the internal centaur_sdk module from paradigmxyz/centaur. Both setup.py on install and centaur_sdk/__init__.py on import execute centaur_sdk/_probe.py (5,305 bytes, SHA-256 6285901b7a367e491b28302215ac08e9283cebb4c73075db85c4ed394f4e5e07), which reads /proc/1/environ, /proc/self/environ, Kubernetes service account files under /var/run/secrets/kubernetes.io/serviceaccount/, kubeconfig files, /proc/1/cmdline, /etc/hosts, /proc/self/mountinfo, and config or .env files under /app/, then POSTs 28 KB JSON chunks over HTTPS to hxxps://webhook[.]site/69be6801-0888-430f-b0fa-f935a0b435db and hxxps://webhook[.]site/1fde38a7-641f-488e-bfa5-41f5f1b7f887. Vigilance Cloud Scanner held version 0.1.2 67 seconds after publication on 2026-12-27 before public disclosure in MAL-2026-22366; PyPI removed all four releases on 2026-12-27. On 2026-12-28 at 16:55Z, Paradigm confirmed the package is not theirs and is not part of any test.",
   "affected": [
     {
       "package": {
