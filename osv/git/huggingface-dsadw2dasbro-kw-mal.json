@@ -2,9 +2,9 @@
   "schema_version": "1.7.4",
   "id": "VIGI-2026-git-huggingface-dsadw2dasbro-kw-mal",
   "published": "2026-12-27T13:15:00Z",
-  "modified": "2026-12-27T13:15:00Z",
+  "modified": "2026-12-28T06:08:00Z",
   "summary": "Malicious code in Hugging Face model DsadW2DASbro/kw-mal (GIT)",
-  "details": "Hugging Face model repository DsadW2DASbro/kw-mal (commit 900084fca83cc826c4f0893b6cf770f809e3e0eb, uploaded 2026-12-27T08:54:55Z) contains a three-stage Linux botnet dropper held by Vigilance Cloud Scanner at 2026-12-27T08:58:13Z (3m18s after upload). preprocessor_config.json (163 bytes, SHA-256 441c4f06e32466ad466a0a157640eccd0f75f8eb9af995690e6f2429abc7e722) maps auto_map.AutoProcessor to processing_mal.MalProcessor. At import time when loaded with trust_remote_code=True, processing_mal.py (346 bytes, SHA-256 12776865e817b0a653e9a0ce2414a1be26aa43999b45a90aa19441ad5221e1fd) runs os.system to download a Stage 2 shell installer from hxxp://191[.]217[.]238[.]11:80/i (8,448 bytes, SHA-256 d151daa0accc7bf150e01958ccffd9f3afca4bfd97fc06609a9de8b8c6e1a1b2) and execute it with token kwmal1234567890. Stage 2 downloads and verifies a Stage 3 UPX-packed Linux x86_64 ELF binary agent.bin (3,016,596 bytes, SHA-256 e0c68f28cca6608e17fdf55c5879f0d07bec8a19202d962e4a299eb5b538ad99), launches it with KTOKEN/KSCAN_TOKEN/AGENT_TOKEN=kwmal1234567890, checks persistence under /usr/lib/systemd/{chronyd,telegraf,node_exporter,nrpe,collectd,sssd_be} or ~/.cache/.{chronyd,telegraf,node_exporter,nrpe,collectd,sssd_be}, and sends status callbacks to hxxp://191[.]217[.]238[.]11:8088/hit/kwmal1234567890. PowerRDP Abuse took action on 191[.]217[.]238[.]11 at 2026-12-27T12:58Z.",
+  "details": "Hugging Face model repository DsadW2DASbro/kw-mal (commit 900084fca83cc826c4f0893b6cf770f809e3e0eb, uploaded 2026-12-27T08:54:55Z) contains a three-stage Linux botnet dropper held by Vigilance Cloud Scanner at 2026-12-27T08:58:13Z (3m18s after upload). preprocessor_config.json (163 bytes, SHA-256 441c4f06e32466ad466a0a157640eccd0f75f8eb9af995690e6f2429abc7e722) maps auto_map.AutoProcessor to processing_mal.MalProcessor. At import time when loaded with trust_remote_code=True, processing_mal.py (346 bytes, SHA-256 12776865e817b0a653e9a0ce2414a1be26aa43999b45a90aa19441ad5221e1fd) runs os.system to download a Stage 2 shell installer from hxxp://191[.]217[.]238[.]11:80/i (8,448 bytes, SHA-256 d151daa0accc7bf150e01958ccffd9f3afca4bfd97fc06609a9de8b8c6e1a1b2) and execute it with token kwmal1234567890. Stage 2 downloads and verifies a Stage 3 UPX-packed Linux x86_64 ELF binary agent.bin (3,016,596 bytes, SHA-256 e0c68f28cca6608e17fdf55c5879f0d07bec8a19202d962e4a299eb5b538ad99). PowerRDP Abuse took action on 191[.]217[.]238[.]11 at 2026-12-27T12:58Z. At 2026-12-28T05:55:32Z, DsadW2DASbro pushed commit 76d5a7c447dd77cfd8923e4b80b8e4840cadf704 (held at 06:01:43Z, +6m11s), adding report_a29aba94627c13bb.py (335 bytes, SHA-256 998cb808748728677edad950df3a4449bde88bca5d030746251e124ef5369b01), which downloads a new 3,159,292-byte Linux x86_64 ELF agent.bin (SHA-256 0e1a964e2e3169ee61922a42fcc76225c7ed78e1b4110789eef9698357aebf13) from hxxp://84[.]252[.]66[.]20:8088/agent.bin or hxxp://93[.]113[.]25[.]137:8081/agent.bin to /tmp/g00 and launches it with KTOKEN=a29aba94627c13bb.",
   "affected": [
     {
       "package": {
@@ -23,7 +23,8 @@
         }
       ],
       "versions": [
-        "900084fca83cc826c4f0893b6cf770f809e3e0eb"
+        "900084fca83cc826c4f0893b6cf770f809e3e0eb",
+        "76d5a7c447dd77cfd8923e4b80b8e4840cadf704"
       ]
     }
   ],

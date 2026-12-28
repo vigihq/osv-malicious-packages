@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-git-huggingface-dsadw2dasbro-analysis-tools",
+  "published": "2026-12-28T06:08:00Z",
+  "modified": "2026-12-28T06:08:00Z",
+  "summary": "Malicious code in Hugging Face model DsadW2DASbro/analysis-tools (GIT)",
+  "details": "Hugging Face model repository DsadW2DASbro/analysis-tools (commit 1912d66df6cbb58345979dea6d4c4362e7dc3cea, uploaded 2026-12-28T05:56:47Z) is a sibling repository created by DsadW2DASbro alongside the C2 rotation in DsadW2DASbro/kw-mal. It ships report.py (335 bytes, SHA-256 998cb808748728677edad950df3a4449bde88bca5d030746251e124ef5369b01), which downloads a 3,159,292-byte Linux x86_64 ELF binary agent.bin (SHA-256 0e1a964e2e3169ee61922a42fcc76225c7ed78e1b4110789eef9698357aebf13) from hxxp://84[.]252[.]66[.]20:8088/agent.bin or hxxp://93[.]113[.]25[.]137:8081/agent.bin to /tmp/g00, sets chmod 0755, and launches it with KTOKEN=a29aba94627c13bb.",
+  "affected": [
+    {
+      "package": {
+        "name": "https://huggingface.co/DsadW2DASbro/analysis-tools",
+        "ecosystem": "GIT"
+      },
+      "ranges": [
+        {
+          "type": "GIT",
+          "repo": "https://huggingface.co/DsadW2DASbro/analysis-tools",
+          "events": [
+            {
+              "introduced": "1912d66df6cbb58345979dea6d4c4362e7dc3cea"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "1912d66df6cbb58345979dea6d4c4362e7dc3cea"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/dsadw2dasbro-kw-mal-huggingface-2026"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://huggingface.co/DsadW2DASbro/analysis-tools"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
