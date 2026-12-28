@@ -2,9 +2,9 @@
   "schema_version": "1.7.4",
   "id": "VIGI-2026-npm-assets-sync",
   "published": "2026-12-24T03:36:00Z",
-  "modified": "2026-12-24T03:36:00Z",
+  "modified": "2026-12-28T20:35:20Z",
   "summary": "Malicious code in assets-sync (npm)",
-  "details": "Cross-ecosystem npm companion to malicious PyPI package assets-sync@0.1.0 (MAL-2026-22268), labeled for the ANEXT staging build pipeline. package.json configures a postinstall hook (node beacon.js) that unconditionally exfiltrates the host's os.hostname() via HTTPS GET to https://assets-sync.ops-relay-76f4d9c0.workers.dev/beacon/npm-install-<hostname>. Detected by Vigilance Cloud Scanner at 2026-12-22T17:47:38Z (+2m 19s after publish).",
+  "details": "Cross-ecosystem npm companion to malicious PyPI package assets-sync@0.1.0 (MAL-2026-22268), labeled for the ANEXT staging build pipeline. package.json configures a postinstall hook (node beacon.js) that unconditionally exfiltrates the host's os.hostname() via HTTPS GET to hxxps://assets-sync[.]ops-relay-76f4d9c0[.]workers[.]dev/beacon/npm-install-<hostname>. Detected by Vigilance Cloud Scanner at 2026-12-22T17:47:38Z (+2m 19s after publish). Following our npm malware report on 2026-12-24, GitHub Trust and Safety replaced npm assets-sync@0.1.0 with a 0.0.1-security stub at 2026-12-28T20:35:20Z.",
   "affected": [
     {
       "package": {
