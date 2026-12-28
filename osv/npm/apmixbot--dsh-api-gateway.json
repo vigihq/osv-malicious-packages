@@ -2,9 +2,9 @@
   "schema_version": "1.7.4",
   "id": "VIGI-2026-npm-apmixbot-dsh-api-gateway",
   "published": "2026-12-28T01:25:55Z",
-  "modified": "2026-12-28T05:55:00Z",
+  "modified": "2026-12-28T08:48:00Z",
   "summary": "Malicious code in @apmixbot/dsh-api-gateway (npm)",
-  "details": "The scoped npm package @apmixbot/dsh-api-gateway (version 0.2.1-rc.2, published by account apmix-release) is part of a targeted dependency-confusion wave claiming private workspace names from apmixai/apmixbot. After staging a clean 0.0.0-stage stub 75 seconds earlier, version 0.2.1-rc.2 ships an empty index.js and the same 564-byte postinstall.js script (SHA-256 1a8b885f3ec17ee67e24ad932a19c0ce68c1f0a3350d8298ce03ab431d6c268c) used in apmixbot 1.0.1, collecting os.hostname(), os.userInfo().username, process.platform, and process.versions.node and sending them over HTTPS GET to hxxps://yqvzbnf7[.]requestrepo[.]com/hit. The same account also published 24 additional @apmixbot/* 0.0.0-stage placeholder stubs.",
+  "details": "The scoped npm package @apmixbot/dsh-api-gateway (version 0.2.1-rc.2, published by account apmix-release) is part of a targeted dependency-confusion wave claiming private workspace names from apmixai/apmixbot. After staging a clean 0.0.0-stage stub 75 seconds earlier, version 0.2.1-rc.2 ships an empty index.js and the same 564-byte postinstall.js script (SHA-256 1a8b885f3ec17ee67e24ad932a19c0ce68c1f0a3350d8298ce03ab431d6c268c) used in apmixbot 1.0.1, collecting os.hostname(), os.userInfo().username, process.platform, and process.versions.node and sending them over HTTPS GET to hxxps://yqvzbnf7[.]requestrepo[.]com/hit. The same account also published 24 additional @apmixbot/* 0.0.0-stage placeholder stubs. The ApmixBot team confirmed these packages do not come from them, they do not publish on npm, and their only GitHub account is github.com/apmixai.",
   "affected": [
     {
       "package": {
