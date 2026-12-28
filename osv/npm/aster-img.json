@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-npm-aster-img",
+  "published": "2026-12-28T17:52:13Z",
+  "modified": "2026-12-28T19:50:00Z",
+  "summary": "Malicious Rust Windows infostealer in aster-img (npm)",
+  "details": "npm package aster-img (versions 1.4.2, 1.4.3, 1.4.4, 1.4.5, and 1.4.7, published by account siemaeoki on 2026-12-28; 1.4.7 tarball 275,024 bytes, SHA-256 e92cb68ed88cfa14a992460a8b74191ffdbcb1c0261c4e33b34baa80be0103bb) runs install.js via postinstall to extract bin/aster-img.exe.gz into a 443,392-byte Rust Windows PE executable (SHA-256 a9ae63d8e516ddef410087abc8a04d9833ba309908b25157bcfb6ba656f18612). If antivirus quarantines the bundled copy, install.js downloads the byte-identical binary from hxxps://trenchalyzer[.]com/vendor/aster-img/aster-img-147.exe (domain registered 2026-12-26). Static inspection confirmed WINHTTP.dll networking, anti-VM and anti-sandbox checks (VBoxGuest.sys, vboxmouse.sys, vmhgfs.sys, sandbox username checks), and byte-for-byte embedding of the 17,104-byte data.bin payload from companion package aster-img-config@1.0.1 in .rdata. Companion package asset-sync-rules@1.0.0 on the same account exposes the plaintext profiles.json targeting manifest for 25 crypto wallet extensions, 33 browser, desktop wallet, and Telegram tdata sources, BIP-39 seed phrases, and Telegram exfiltration. Vigilance Cloud Scanner held version 1.4.7 2 minutes 19 seconds after publication on 2026-12-28 before public disclosure. Following npm report 5223556, GitHub Trust and Safety replaced all eight siemaeoki packages with 0.0.1-security stubs at 18:46 UTC on 2026-12-28.",
+  "affected": [
+    {
+      "package": {
+        "name": "aster-img",
+        "ecosystem": "npm"
+      },
+      "versions": [
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.4.5",
+        "1.4.7"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/aster-img-npm-infostealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

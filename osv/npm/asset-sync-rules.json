@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-npm-asset-sync-rules",
+  "published": "2026-12-28T17:52:13Z",
+  "modified": "2026-12-28T19:50:00Z",
+  "summary": "Malicious infostealer targeting manifest in asset-sync-rules (npm)",
+  "details": "npm package asset-sync-rules version 1.0.0 (tarball SHA-256 3c348143b96a2758382505873d4e5681f6693442380bacf295f77a57326180fb, published by account siemaeoki on 2026-12-28) ships profiles.json (37,485 bytes, SHA-256 cd920ab2cec3ff0fbbc6f9cd184a1ab320e2aca2e7995ee348f15f3288b668f7). The manifest defines the infostealer targeting configuration for the siemaeoki aster-img campaign: 25 crypto wallet browser extensions, 33 browser, desktop wallet, and Telegram tdata sources, a 2,048-word BIP-39 seed scanner across USERPROFILE, PSReadLine, and other drives, and chunked Telegram exfiltration. Following npm report 5223556, GitHub Trust and Safety replaced asset-sync-rules and all seven sibling siemaeoki packages with 0.0.1-security stubs at 18:46 UTC on 2026-12-28.",
+  "affected": [
+    {
+      "package": {
+        "name": "asset-sync-rules",
+        "ecosystem": "npm"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/aster-img-npm-infostealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}

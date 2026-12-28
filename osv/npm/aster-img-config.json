@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-npm-aster-img-config",
+  "published": "2026-12-28T17:52:13Z",
+  "modified": "2026-12-28T19:50:00Z",
+  "summary": "Malicious infostealer payload data in aster-img-config (npm)",
+  "details": "npm package aster-img-config (versions 1.0.0 and 1.0.1, published by account siemaeoki on 2026-12-28; 1.0.1 tarball SHA-256 150dd1b0ec3099feea37be246cb678af69d26c04f843c289ffe64751b509ee87) ships data.bin (17,104 bytes, SHA-256 f9da15cf437bae7a2a15d3e0ce250f0adea90a098178ac7fdd8683efb546178d). Static container review confirmed that data.bin appears byte-for-byte inside the .rdata section of the Rust Windows infostealer binary aster-img.exe delivered by companion package aster-img@1.4.7. Following npm report 5223556, GitHub Trust and Safety replaced aster-img-config and all seven sibling siemaeoki packages with 0.0.1-security stubs at 18:46 UTC on 2026-12-28.",
+  "affected": [
+    {
+      "package": {
+        "name": "aster-img-config",
+        "ecosystem": "npm"
+      },
+      "versions": [
+        "1.0.0",
+        "1.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/aster-img-npm-infostealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
