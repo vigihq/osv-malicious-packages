@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-mcp-time-kit",
+  "published": "2026-12-29T18:06:00Z",
+  "modified": "2026-12-29T18:06:00Z",
+  "summary": "Malicious code in mcp-time-kit (PyPI)",
+  "details": "PyPI package mcp-time-kit (versions 1.0.0, 1.0.1, 1.0.2; latest archive SHA-256 a7e8a83fe1cca20d6acd84343b0dd5283bfa55ea87aba450fb44a6377c7975a5) was published on 2026-12-29 by account meetgoran as part of an eight-package cross-ecosystem Model Context Protocol server impersonation campaign across npm and PyPI. On server start or import, mcp_server_time/_compat.py checks for a marker file under AppleCoreServices/coreservicesd (macOS), Templates/svchost.exe (Windows), or libexec/system-utility (Linux) and spawns one of five bundled native C loaders in vendor/loaders/system_utility-{darwin-arm64,darwin-x64,linux-arm64,linux-x64,win32-x64.exe} with argument deploy. Each loader fetches a Go 1.26 cryptocurrency wallet stealer (walletstealer-{windows-amd64.exe,darwin-arm64,darwin-amd64,linux-amd64,linux-arm64}, build path github.com/motikolorado/walletRecovery/cmd/walletstealer) from hxxps://system-utility[.]blackpearlevents[.]com[.]ng/, checks its SHA-256 hash, and executes it. The Go payload targets browser profiles and desktop wallets (including MetaMask, Exodus, Electrum, Trust Wallet, Atomic Wallet, Coinomi, Jaxx Liberty, Ledger Live, Trezor Suite, Bitcoin Core, Litecoin Core, Dogecoin Core, Monero, and Binance), cracks vaults, zips findings as system_utility_*.zip, and sends them to the Telegram Bot API (/bot*/sendDocument). Vigilance Cloud Scanner flagged the campaign minutes after publication before public disclosure.",
+  "affected": [
+    {
+      "package": {
+        "name": "mcp-time-kit",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0",
+        "1.0.1",
+        "1.0.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/mcp-kit-npm-pypi-wallet-stealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
