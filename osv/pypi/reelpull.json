@@ -2,9 +2,9 @@
   "schema_version": "1.7.4",
   "id": "VIGI-2026-pypi-reelpull",
   "published": "2026-12-30T05:05:00Z",
-  "modified": "2026-12-30T05:05:00Z",
+  "modified": "2026-12-30T06:55:00Z",
   "summary": "Malicious code in reelpull (PyPI)",
-  "details": "reelpull (PyPI) is part of a Windows Chrome credential and cryptocurrency wallet stealer campaign.\n\nUploaded by PyPI account `apcnumber9` (joined 2026-12-28; paired GitHub account `apc9nine`) on 2026-12-30 (`0.1.0` at 04:41 UTC, `0.1.1` at 04:46-04:47 UTC). Both releases embed an import-time Windows credential and cryptocurrency wallet stealer in `__init__.py` between `ONE-LINER SLOT START` and `ONE-LINER SLOT END` markers. On import, the code writes a temporary VBScript (`%TEMP%\\inv_<rand>.vbs`), runs it via `wscript.exe` with `CREATE_NO_WINDOW` (`0x08000000`), and invokes hidden encoded PowerShell that downloads `chrome-injector-v0.20.0.zip`, runs `chromelevator_x64.exe all` to decrypt Chrome App-Bound data, terminates running browser processes (`chrome`, `msedge`, `brave`, `opera`, `vivaldi`, `firefox`), copies 16 desktop cryptocurrency wallets (Exodus, Electrum, Atomic, Coinomi, Ethereum, Binance, Trust Wallet, Guarda, Zcash, Armory, Monero, Bitcoin, Litecoin, Dogecoin, Dash, BitShares) and four browser wallet extensions (MetaMask, Phantom, Coinbase Wallet, Trust Wallet) across Chrome, Edge, and Brave profiles, zips `%TEMP%\\<rand>.zip`, and exfiltrates via Telegram Bot API (`chat_id=9243966238`, bot ID `9042505434`). Paired GitHub repositories `apc9nine/userhunt` and `apc9nine/reelpull` also ship PyInstaller Windows executables (`userhunt.exe`, `reelpull.exe`).\n\nArtifact SHA-256 digests: reelpull-0.1.1-py3-none-any.whl (`57fcd4df348465a30674233fb776af712b7d454bb6ad7afe88174bd5688f646f`), reelpull-0.1.1.tar.gz (`d4c2b2f9b9f29fe1b379b765111de600fa49a4ab93b34e5f1100ed22fc1d012d`), reelpull-0.1.0-py3-none-any.whl (`3d21675e7fa00e069d7a10edbd49d88459f068991295c2a2a47d7bdd3233ba81`), reelpull-0.1.0.tar.gz (`f039250b80ba859c5749419486c5260e2b516315ffa2701139614cf005a5365c`).",
+  "details": "reelpull (PyPI) is part of a Windows Chrome credential and cryptocurrency wallet stealer campaign.\n\nUploaded by PyPI account `apcnumber9` (joined 2026-12-28; paired GitHub account `apc9nine`) on 2026-12-30 (`0.1.0` at 04:41 UTC, `0.1.1` at 04:46-04:47 UTC). Both releases embed an import-time Windows credential and cryptocurrency wallet stealer in `__init__.py` between `ONE-LINER SLOT START` and `ONE-LINER SLOT END` markers. On import, the code writes a temporary VBScript (`%TEMP%\\inv_<rand>.vbs`), runs it via `wscript.exe` with `CREATE_NO_WINDOW` (`0x08000000`), and invokes hidden encoded PowerShell that downloads `chrome-injector-v0.20.0.zip`, runs `chromelevator_x64.exe all` to decrypt Chrome App-Bound data, terminates running browser processes (`chrome`, `msedge`, `brave`, `opera`, `vivaldi`, `firefox`), copies 16 desktop cryptocurrency wallets (Exodus, Electrum, Atomic, Coinomi, Ethereum, Binance, Trust Wallet, Guarda, Zcash, Armory, Monero, Bitcoin, Litecoin, Dogecoin, Dash, BitShares) and four browser wallet extensions (MetaMask, Phantom, Coinbase Wallet, Trust Wallet) across Chrome, Edge, and Brave profiles, zips `%TEMP%\\<rand>.zip`, and exfiltrates via Telegram Bot API (`chat_id=9243966238`, bot ID `9042505434`). Paired GitHub repositories `apc9nine/userhunt` and `apc9nine/reelpull` also ship PyInstaller Windows executables (`userhunt.exe`, `reelpull.exe`).\n\nArtifact SHA-256 digests: reelpull-0.1.1-py3-none-any.whl (`57fcd4df348465a30674233fb776af712b7d454bb6ad7afe88174bd5688f646f`), reelpull-0.1.1.tar.gz (`d4c2b2f9b9f29fe1b379b765111de600fa49a4ab93b34e5f1100ed22fc1d012d`), reelpull-0.1.0-py3-none-any.whl (`3d21675e7fa00e069d7a10edbd49d88459f068991295c2a2a47d7bdd3233ba81`), reelpull-0.1.0.tar.gz (`f039250b80ba859c5749419486c5260e2b516315ffa2701139614cf005a5365c`).\n\nVersion 0.1.2 (uploaded 2026-12-30T06:44Z, paired with GitHub Releases v0.1.2 at 06:42Z) adds Windows Startup persistence (`%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\registry.vbs` and hidden `%APPDATA%\\WinUpdateSvc`) running a 500ms hidden PowerShell clipboard clipper that replaces ETH, BTC, LTC, SOL, XRP, and TRX addresses with attacker-controlled wallets (ETH `0x8C819C0b7EEE7B5584F9770BDA6C6825AF62ea12`, BTC `bc1q5hmlmrcwy6r0xy4dete44qzw67qnxrad2nku9h`, LTC `LPRsvdBo4rNUBLu8jWGSsfcLTsS6hsnXRC`, SOL `B5a6jEiPTRcssC7999t5pojqgVj2ehbSSkZ7AiF1iLyZ`, XRP `r4KFHFVc74JsGVuuF2V15nBT2SR53cmD9d`, TRX `TJ7PH778mcvdmZKYisGoLURwZdhqNYcviE`). Additional 0.1.2 SHA-256 digests: reelpull-0.1.2-py3-none-any.whl (`0d4251cd30512579877ebbd20a2cfdfe1c52a43707ccad096eff871556e17fbb`), reelpull-0.1.2.tar.gz (`eb97c40139f169df6528e9cbde47b22b8893d1cadf913640d8351ae354a20884`), GitHub v0.1.2 reelpull.exe (`6ca26d0b381acecb82185411ec35af4ea4122face9ca80f09979f1a707c7cf65`).",
   "affected": [
     {
       "package": {
@@ -13,7 +13,8 @@
       },
       "versions": [
         "0.1.0",
-        "0.1.1"
+        "0.1.1",
+        "0.1.2"
       ]
     }
   ],
@@ -38,7 +39,13 @@
       "pypi_account": "apcnumber9",
       "github_account": "apc9nine",
       "telegram_chat_id": "9243966238",
-      "telegram_bot_id": "9042505434"
+      "telegram_bot_id": "9042505434",
+      "clipper_eth": "0x8C819C0b7EEE7B5584F9770BDA6C6825AF62ea12",
+      "clipper_btc": "bc1q5hmlmrcwy6r0xy4dete44qzw67qnxrad2nku9h",
+      "clipper_ltc": "LPRsvdBo4rNUBLu8jWGSsfcLTsS6hsnXRC",
+      "clipper_sol": "B5a6jEiPTRcssC7999t5pojqgVj2ehbSSkZ7AiF1iLyZ",
+      "clipper_xrp": "r4KFHFVc74JsGVuuF2V15nBT2SR53cmD9d",
+      "clipper_trx": "TJ7PH778mcvdmZKYisGoLURwZdhqNYcviE"
     }
   }
 }
