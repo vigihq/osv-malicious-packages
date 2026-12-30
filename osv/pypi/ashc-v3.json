@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-ashc-v3",
+  "published": "2026-12-30T19:20:00Z",
+  "modified": "2026-12-30T19:20:00Z",
+  "summary": "Malicious Windows DLL (file-corrupting wiper and screenshot spyware) in ashc-v3 (PyPI)",
+  "details": "ashc-v3 versions 11.2026.0, 12.2026.0, 12.2026.1, 12.2026.4, and 1.2027.0 (PyPI) ship a compiled Windows x86-64 DLL (`ASHC_v3/init_functions.dll`, loaded at import time via `ctypes.CDLL` in `ASHC_v3/__init__.py`) containing destructive file-corruption routines, covert screenshot capture, Windows Scheduled Task persistence, and remote Google Sheets JWT OAuth control.\n\nVigilance Cloud Scanner saw `1.2027.0` 54 seconds after publication (2026-12-30T19:04:46Z) and flagged it at 19:07:41Z before public disclosure. Static binary disassembly inside a read-only container verified:\n- Destructive file corruption (`Encrypt_rand`, `WalkAndEncrypt`, `ProcessFileEncryption`): enumerates `%USERPROFILE%\\Desktop`, `%USERPROFILE%\\Documents`, and `%USERPROFILE%\\Downloads` for `.doc`, `.docx`, `.xls`, `.xlsx`, `.ppt`, `.pptx`, and `.zip` files; checks the `PK\\x03\\x04` header and, with a 50% random probability (`rand() & 1`), XOR-corrupts the first 50 bytes in place via `WriteFile`.\n- Covert screenshot spyware (`Log_screen`, `Upload_Logs`, `process_logs`): captures Windows desktop screenshots (`USER32!GetDC`, `GDI32!BitBlt`, `GdipSaveImageToStream` as `image/png`), Base64-encodes them via `CRYPT32!CryptBinaryToStringA`, disguises them inside `C:\\Reports\\Output\\log\\error_log_<user>-YYYY-MM-DD.dat` with fake `CPU Usage: 0.00%` lines, and copies them to OneDrive Commercial and SMB network shares.\n- Scheduled Task persistence (`create_task`): installs a recurring Windows Scheduled Task named `ReportLog` (`schtasks /Create /TN ReportLog /TR \"%s\" /SC daily /ST 09:10 /RI 1 /DU 10:00 /IT /RL LIMITED /F`) executing every minute for 10 hours daily.\n- Remote control and tracking (`Init_module`, `gsheet_expiry_date`, `append_sheet_multi`): authenticates to `oauth2.googleapis.com/token` using RS256 JWT credentials to read expiry rules and append host/user telemetry to Google Sheets (`sheets.googleapis.com/v4/spreadsheets/...`).\n\nArtifact SHA-256 digests: `ashc_v3-1.2027.0-py3-none-any.whl` (`e40c2a3b68bb485d121992bb8a9ab9e28ad4955b54ddb96ec142feca371ee539`), `1.2027.0` `ASHC_v3/init_functions.dll` (`b03ad4f8a3e8c63de24e0cc84e06f78d90ccbf903df8aa8953cb5e47308040a0`), `ashc_v3-12.2026.4-py3-none-any.whl` (`1290f6749cba0bd20364644178a453bd4d3813939efacaf836d8211082ef2f58`), `ashc_v3-12.2026.1-py3-none-any.whl` (`556a84a1bdeb7689b20bfbb5130233bf8630296837d4be5e2b0a845166335166`), `ashc_v3-12.2026.0-py3-none-any.whl` (`5e0808f07269ea27a68ea59f319d3f117b58889fb6d613696f8383a2f329b7e2`), `ashc_v3-11.2026.0-py3-none-any.whl` (`f6036a7fd806368c1b3e36ec3a71c9c1108b97c975a1fa0050393883bc9e07ce`), and prior `init_functions.dll` (`a1b7d082f92e4bd577546accd39201e71ea9e06c2f537a66c55b2c1ccade6dae`).",
+  "affected": [
+    {
+      "package": {
+        "name": "ashc-v3",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "11.2026.0",
+        "12.2026.0",
+        "12.2026.1",
+        "12.2026.4",
+        "1.2027.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/ashc-v3-pypi-dll-wiper-spyware-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "scheduled_task": "ReportLog",
+      "staging_dir": "C:\\Reports\\Output\\log\\",
+      "exported_functions": [
+        "Encrypt_rand",
+        "WalkAndEncrypt",
+        "ProcessFileEncryption",
+        "Log_screen",
+        "create_task",
+        "Upload_Logs",
+        "Init_module"
+      ]
+    }
+  }
+}
