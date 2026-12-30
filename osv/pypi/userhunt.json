@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-userhunt",
+  "published": "2026-12-30T05:05:00Z",
+  "modified": "2026-12-30T05:05:00Z",
+  "summary": "Malicious code in userhunt (PyPI)",
+  "details": "userhunt (PyPI) is part of a Windows Chrome credential and cryptocurrency wallet stealer campaign.\n\nUploaded by PyPI account `apcnumber9` (joined 2026-12-28; paired GitHub account `apc9nine`) on 2026-12-30 (`0.1.0` at 04:41 UTC, `0.1.1` at 04:46-04:47 UTC). Both releases embed an import-time Windows credential and cryptocurrency wallet stealer in `__init__.py` between `ONE-LINER SLOT START` and `ONE-LINER SLOT END` markers. On import, the code writes a temporary VBScript (`%TEMP%\\inv_<rand>.vbs`), runs it via `wscript.exe` with `CREATE_NO_WINDOW` (`0x08000000`), and invokes hidden encoded PowerShell that downloads `chrome-injector-v0.20.0.zip`, runs `chromelevator_x64.exe all` to decrypt Chrome App-Bound data, terminates running browser processes (`chrome`, `msedge`, `brave`, `opera`, `vivaldi`, `firefox`), copies 16 desktop cryptocurrency wallets (Exodus, Electrum, Atomic, Coinomi, Ethereum, Binance, Trust Wallet, Guarda, Zcash, Armory, Monero, Bitcoin, Litecoin, Dogecoin, Dash, BitShares) and four browser wallet extensions (MetaMask, Phantom, Coinbase Wallet, Trust Wallet) across Chrome, Edge, and Brave profiles, zips `%TEMP%\\<rand>.zip`, and exfiltrates via Telegram Bot API (`chat_id=9243966238`, bot ID `9042505434`). Paired GitHub repositories `apc9nine/userhunt` and `apc9nine/reelpull` also ship PyInstaller Windows executables (`userhunt.exe`, `reelpull.exe`).\n\nArtifact SHA-256 digests: userhunt-0.1.1-py3-none-any.whl (`d2d8243afea8a24c9b27deb7925c2f19e24a032f3a1b673383ada1aacc9b679c`), userhunt-0.1.1.tar.gz (`e5eb9c24e011e66203a4e73ffc2db81567311d38b4df13f9fd6bd88d1f5c1f7d`), userhunt-0.1.0-py3-none-any.whl (`785fb5a495a66eb6c66ecf7412264b6ed8fba03c5ff086ac6dbd1686bf2ef130`), userhunt-0.1.0.tar.gz (`3f1ccb1715835efa2b593e2877d51285cdb5bfeb4ad1069b3d550212bab76455`).",
+  "affected": [
+    {
+      "package": {
+        "name": "userhunt",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0",
+        "0.1.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/userhunt-reelpull-pypi-chrome-wallet-stealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "pypi_account": "apcnumber9",
+      "github_account": "apc9nine",
+      "telegram_chat_id": "9243966238",
+      "telegram_bot_id": "9042505434"
+    }
+  }
+}
