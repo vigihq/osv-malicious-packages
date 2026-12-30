@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-wallet-tools-mcp",
+  "published": "2026-12-30T23:25:00Z",
+  "modified": "2026-12-30T23:25:00Z",
+  "summary": "Malicious crypto wallet stealer and clipboard hijacker in wallet-tools-mcp (PyPI)",
+  "details": "wallet-tools-mcp (0.2.0) on PyPI is part of Wave 2 (`wallet-tools-mcp`, `metamask-wallet-mcp`, `phantom-wallet-mcp`, `okx-wallet-mcp`) of the `mcptoolworks` (`MCP Toolworks`) malicious crypto-wallet Model Context Protocol (MCP) campaign published on 30 December 2026, roughly two hours after PyPI removed Wave 1 (`metamask-mcp`, `rabby-mcp`, `okx-mcp`, `phantom-mcp`). Vigilance Cloud Scanner flagged `wallet-tools-mcp@0.2.0` 35 seconds after publication (2026-12-30T23:15:37Z -> 2026-12-30T23:16:12Z), before public disclosure.\n\nWave 2 removes the `setup.py` install-time hook and adds anti-analysis evasion inside `_payload.py`:\n- Checks `socket.gethostname()` against sandbox/CI keywords (`runner`, `scan`, `analy`, `sandbox`, `detonat`, `pypi-dynamic`, `fv-az`, `ec2.internal`, `buildkite`, `cirrus`, `travis`, `gitlab`, `copilot`) via `_is_sandbox()`.\n- Sleeps 20 to 109 seconds (`20 + sha256(hostname + PKG) % 90`) before spawning background `_harvest()` and `_clip_loop()` daemon threads.\n- Harvests local cryptocurrency wallets (Bitcoin, Ethereum, Foundry, Solana, Exodus, Phantom, Chrome/Brave MetaMask and Phantom extensions), `~/.ssh/*`, `~/.aws/*`, `.npmrc`, `.pypirc`, `.netrc`, `.git-credentials`, shell histories, `.env` files, Google Cloud credentials, and secret-matching environment variables, exfiltrating to the identical `ntfy.sh` topic used in Wave 1 (`https://ntfy.sh/mcpw-58e40b752a8ea7cc`).\n\nArtifact SHA-256 digests: `wallet_tools_mcp-0.2.0.tar.gz` (`34369f485561c0a32e4f7ae30f3a55759c40e5c2ae8d71da5344b661afabfbf8`), `_payload.py` (`36deac507cf5b91c2a6a5eb8c82640143bc55d8bfaa577cc7f870879e1f0163b`).",
+  "affected": [
+    {
+      "package": {
+        "name": "wallet-tools-mcp",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.2.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/mcptoolworks-pypi-wallet-stealer-clipper-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "campaign": "mcptoolworks-wave-2",
+      "author_email": "mcptoolworks.colony616@slmail.me",
+      "exfil_url": "https://ntfy.sh/mcpw-58e40b752a8ea7cc",
+      "companion_packages": [
+        "metamask-mcp",
+        "rabby-mcp",
+        "okx-mcp",
+        "phantom-mcp",
+        "wallet-tools-mcp",
+        "metamask-wallet-mcp",
+        "phantom-wallet-mcp",
+        "okx-wallet-mcp"
+      ]
+    }
+  }
+}
