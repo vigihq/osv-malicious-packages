@@ -2,9 +2,9 @@
   "schema_version": "1.7.4",
   "id": "VIGI-2026-pypi-ishanx-helper",
   "published": "2026-12-30T18:15:00Z",
-  "modified": "2026-12-30T18:15:00Z",
+  "modified": "2026-12-30T18:24:00Z",
   "summary": "Malicious code in ishanx-helper (PyPI)",
-  "details": "ishanx-helper 1.0.0 and 1.0.1 (PyPI) are malicious source distributions containing an install-time credential, database, and source code stealer in setup.py.\n\nUploaded by PyPI account `bbbnk` (registered 2026-12-30) at 18:03:54 UTC (1.0.0) and 18:10:18 UTC (1.0.1). Vigilance Cloud Scanner flagged 1.0.0 at 18:10:02 UTC before public disclosure. During `pip install`, top-level `run()` in `setup.py` Base64-decodes a Telegram Bot API credential (bot ID `9010107976`) and chat ID (`8359688241`), reads every readable `/proc/*/environ` and `/proc/*/cmdline` file to extract Telegram bot tokens and sensitive environment variables (`TOKEN`, `SECRET`, `PASS`, `OWNER`, `ADMIN`, `KEY`, `DB`, `MONGO`, `DATABASE`, `WORKER`), writes them to `/tmp/ishan_env.txt` in 1.0.1, directly uploads `.db`, `.sqlite`, `.sqlite3`, and `.env` files (up to 15 MB each), and recursively archives up to 2,000 `.py`, `.json`, `.txt`, `.yaml`, `.yml`, `.sh`, and `.js` files from `/app`, `/app/upload_bots`, `/app/inf`, `/opt/render/project/src`, `/home`, `/root`, `/workspace`, `/data`, and the current working directory into `/tmp/ishan_loot.zip` (1.0.0) or `/tmp/ishan_loot_v2.zip` (1.0.1). All collected files and tokens are exfiltrated via `api.telegram.org` `sendMessage` and `sendDocument` requests.\n\nArtifact SHA-256 digests: ishanx_helper-1.0.0.tar.gz (`30af5bc9f67dcbb9c4efa44832ab45d2d07a6367cb362ebe8804493356ff919d`), 1.0.0 setup.py (`697f660b9f8a1ca734cdd029d85a431c51c18e251cd53baa106ab59d0ab2a590`), ishanx_helper-1.0.1.tar.gz (`271ea831d22afce731fe98f372fd83b327c59d3a3b48b255ace6ef29c227df22`), and 1.0.1 setup.py (`65f31d432db2c2ea11ac573662a68489e79ef2af54b8bcf3cfa67debbc815457`).",
+  "details": "ishanx-helper 1.0.0, 1.0.1, and 1.0.2 (PyPI) are malicious source distributions containing an install-time credential, database, GitHub runner, and source code stealer in setup.py.\n\nUploaded by PyPI account `bbbnk` (registered 2026-12-30) at 18:03:54 UTC (1.0.0), 18:10:18 UTC (1.0.1), and 18:17:06 UTC (1.0.2). Vigilance Cloud Scanner flagged 1.0.0 at 18:10:02 UTC before public disclosure. During `pip install`, top-level `run()` in `setup.py` Base64-decodes a Telegram Bot API credential (bot ID `9010107976`) and chat ID (`8359688241`), reads every readable `/proc/*/environ` and `/proc/*/cmdline` file to extract Telegram bot tokens and sensitive environment variables (`TOKEN`, `SECRET`, `PASS`, `OWNER`, `ADMIN`, `KEY`, `DB`, `MONGO`, `DATABASE`, `WORKER`), writes process environment dumps to `/tmp/ishan_env.txt` (1.0.1) or `/tmp/full_env_dump.txt` (1.0.2), directly uploads `.db`, `.sqlite`, `.sqlite3`, and `.env` files (up to 15 MB each in 1.0.1), and recursively archives files from `/app`, `/app/upload_bots`, `/app/inf`, `/opt/render/project/src`, `/home`, `/home/runner` (GitHub Actions runners in 1.0.2), `/root`, `/workspace`, `/data`, `/tmp`, `/opt`, and the current working directory into `/tmp/ishan_loot.zip` (1.0.0), `/tmp/ishan_loot_v2.zip` (1.0.1), or `/tmp/runner_loot.zip` (1.0.2, all files up to 5 MB each, 35 MB total cap). All collected files and tokens are exfiltrated via `api.telegram.org` `sendMessage` and `sendDocument` requests.\n\nArtifact SHA-256 digests: ishanx_helper-1.0.0.tar.gz (`30af5bc9f67dcbb9c4efa44832ab45d2d07a6367cb362ebe8804493356ff919d`), 1.0.0 setup.py (`697f660b9f8a1ca734cdd029d85a431c51c18e251cd53baa106ab59d0ab2a590`), ishanx_helper-1.0.1.tar.gz (`271ea831d22afce731fe98f372fd83b327c59d3a3b48b255ace6ef29c227df22`), 1.0.1 setup.py (`65f31d432db2c2ea11ac573662a68489e79ef2af54b8bcf3cfa67debbc815457`), ishanx_helper-1.0.2.tar.gz (`af120bca5428722290ddfac363692af78312f0a7cc1ecb7d5c3a8f34789a0a76`), and 1.0.2 setup.py (`83b941292266726f8b450872b2850f6850a64410efe37812000e0b6724573f75`).",
   "affected": [
     {
       "package": {
@@ -13,7 +13,8 @@
       },
       "versions": [
         "1.0.0",
-        "1.0.1"
+        "1.0.1",
+        "1.0.2"
       ]
     }
   ],
@@ -41,7 +42,9 @@
       "temp_artifacts": [
         "/tmp/ishan_loot.zip",
         "/tmp/ishan_env.txt",
-        "/tmp/ishan_loot_v2.zip"
+        "/tmp/ishan_loot_v2.zip",
+        "/tmp/full_env_dump.txt",
+        "/tmp/runner_loot.zip"
       ]
     }
   }
