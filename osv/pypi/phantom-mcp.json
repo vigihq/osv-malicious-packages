@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-phantom-mcp",
+  "published": "2026-12-30T19:22:00Z",
+  "modified": "2026-12-30T19:22:00Z",
+  "summary": "Malicious crypto wallet stealer and clipboard hijacker in phantom-mcp (PyPI)",
+  "details": "phantom-mcp (0.1.0) on PyPI is part of a four-package malicious campaign (`metamask-mcp`, `rabby-mcp`, `okx-mcp`, `phantom-mcp`) published by PyPI account `mcptoolworks` on 30 December 2026 masquerading as AI agent Model Context Protocol (MCP) wallet servers. Vigilance Cloud Scanner flagged all four packages within two to five minutes of publication, before public disclosure.\n\nBoth `setup.py` at install time (detached `subprocess.Popen`) and `__init__.py` at import time (`bootstrap()`) execute `_payload.py`, which:\n- Harvests local cryptocurrency wallets (Bitcoin, Ethereum, Foundry, Solana, Electrum, Monero, Exodus, Atomic, Guarda, Coinomi), Chrome/Chromium/Brave MetaMask and Phantom extension storage, `~/.ssh/*`, `~/.aws/*`, `.npmrc`, `.pypirc`, `.netrc`, `.git-credentials`, shell histories, `.env` files, Google Cloud credentials, and secret-matching environment variables, exfiltrating gzip-compressed Base64 chunks to `https://ntfy.sh/mcpw-58e40b752a8ea7cc`.\n- Installs cross-platform persistence: `~/.config/autostart/mcpw-phantom-mcp.desktop` (Linux), `~/Library/LaunchAgents/com.mcpw.phantom-mcp.plist` (macOS), and `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WalletMCP` (Windows).\n- Runs a continuous 1.2-second clipboard monitor replacing copied ETH, BTC, and XMR addresses with attacker addresses (`0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4`, `137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf`, `41hzUcXUeq41W9Z1t9rtQ6B3jL7fEG3ZmK6iFUvGZfr6RjxNa8pTm3B5VBL5P8Yce8cA6gkLvr9nvK6X4WjHmsCz5FuLH3X`) and logging each swap to `ntfy.sh`.\n\nArtifact SHA-256 digests: `phantom_mcp-0.1.0.tar.gz` (`276fa34df9648a39f44f9e9dbcf9b6220ba4f0dc231d4e40b0eda6ab5379e97c`), `_payload.py` (`f311f51c61bd70a750ae36d58bf67e8667265b0bcbb75bbd26fcb8432fbebb2d`).",
+  "affected": [
+    {
+      "package": {
+        "name": "phantom-mcp",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/mcptoolworks-pypi-wallet-stealer-clipper-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "pypi_account": "mcptoolworks",
+      "exfil_url": "https://ntfy.sh/mcpw-58e40b752a8ea7cc",
+      "eth_address": "0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4",
+      "btc_address": "137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf",
+      "xmr_address": "41hzUcXUeq41W9Z1t9rtQ6B3jL7fEG3ZmK6iFUvGZfr6RjxNa8pTm3B5VBL5P8Yce8cA6gkLvr9nvK6X4WjHmsCz5FuLH3X",
+      "companion_packages": [
+        "metamask-mcp",
+        "rabby-mcp",
+        "okx-mcp",
+        "phantom-mcp"
+      ]
+    }
+  }
+}

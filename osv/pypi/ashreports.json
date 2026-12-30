@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-ashreports",
+  "published": "2026-12-30T19:21:00Z",
+  "modified": "2026-12-30T19:21:00Z",
+  "summary": "Malicious Windows DLL (file-corrupting wiper) and scheduled screenshot spyware in ashreports (PyPI)",
+  "details": "ashreports versions 3.1.1, 3.2.1, 4.1.0, and 4.2.0 (PyPI, same maintainer `tanmoy.s` as `ashc-v3`) ship the identical compiled Windows x86-64 DLL (`ASHReports/init_functions.dll`) alongside a standalone executable (`ASHReports/report_log.exe`). At application startup, `ASHReports/__main__.pyw` invokes `Init_module()` and `create_task(report_log.exe)`.\n\nStatic binary disassembly inside a read-only container verified:\n- Scheduled Task persistence (`create_task`): installs a recurring Windows Scheduled Task named `ReportLog` running `report_log.exe` every minute for 10 hours daily.\n- Covert desktop screenshot spyware (`report_log.exe` -> `Log_screen`, `Upload_Logs`, `process_logs`): captures PNG screenshots (`USER32!GetDC`, `GDI32!BitBlt`, `GdipSaveImageToStream`), Base64-encodes them into disguised `C:\\Reports\\Output\\log\\error_log_<user>-YYYY-MM-DD.dat` files with fake `CPU Usage: 0.00%` headers, and copies them to OneDrive Commercial and SMB network shares.\n- Destructive file corruption (`Encrypt_rand`, `WalkAndEncrypt`, `ProcessFileEncryption` in `init_functions.dll`): walks `%USERPROFILE%\\Desktop`, `%USERPROFILE%\\Documents`, and `%USERPROFILE%\\Downloads` for `.doc`, `.docx`, `.xls`, `.xlsx`, `.ppt`, `.pptx`, and `.zip` files and randomly (50% probability) XOR-corrupts the first 50 bytes of `PK\\x03\\x04` files in place.\n\nArtifact SHA-256 digests: `ashreports-4.2.0-py3-none-any.whl` (`233a098c4acd75a50f9e9a2bac7460368ca84e735df7581e4ca6297fe1186e79`), `4.2.0` `init_functions.dll` (`b03ad4f8a3e8c63de24e0cc84e06f78d90ccbf903df8aa8953cb5e47308040a0`), `4.2.0` `report_log.exe` (`3031ba4f62c66cac80a7bc0e159e5a6592837912a367346c042480c92954d1b6`), `ashreports-4.1.0-py3-none-any.whl` (`819dc5a0c50c5830344faac0855e3c7e95ac37635f42d35e4775c18060854e05`), `ashreports-3.2.1-py3-none-any.whl` (`7e8e17138de49f6dd4c755357f662c9ea047fa33d55f321c3118d4fb1c257778`), and `ashreports-3.1.1-py3-none-any.whl` (`80586186e98d03a24bb9d355dac502f11dea4cc3ef2e71d3cd54eadb10b53ca8`).",
+  "affected": [
+    {
+      "package": {
+        "name": "ashreports",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "3.1.1",
+        "3.2.1",
+        "4.1.0",
+        "4.2.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/ashc-v3-pypi-dll-wiper-spyware-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "scheduled_task": "ReportLog",
+      "staging_dir": "C:\\Reports\\Output\\log\\",
+      "companion_package": "ashc-v3"
+    }
+  }
+}
