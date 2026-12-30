@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-tenpureto",
+  "aliases": [
+    "MAL-2026-22496"
+  ],
+  "published": "2026-12-30T07:55:00Z",
+  "modified": "2026-12-30T07:55:00Z",
+  "summary": "Malicious code in tenpureto (PyPI)",
+  "details": "tenpureto 99.0.0 (PyPI) is part of a four-package dependency-confusion credential stealer campaign (recursiveai, tenpureto, recursive-common, recursiveai-cli) uploaded by PyPI account `tenpureto-eng-8421` on 2026-12-30 between 04:33:06Z and 04:33:31Z. Both `setup.py` (during install) and `<module>/__init__.py` (on import) collect full `os.environ`, hostname, cwd, uid, and Google Cloud Compute metadata (`http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token`, `.../default/email`, and `.../project/project-id` with `Metadata-Flavor: Google`), then POST the JSON payload (up to three retries, User-Agent `pypi-depconf/1.0`) to `hxxps://tp406312[.]requestcatcher[.]com/x/`.\n\nArtifact SHA-256: tenpureto-99.0.0.tar.gz (`409b306d6f287eea19f6a222b4bf86cae4256fc352b0af0301756ed982d1182b`).",
+  "affected": [
+    {
+      "package": {
+        "name": "tenpureto",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/recursiveai-pypi-gcp-stealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "pypi_account": "tenpureto-eng-8421",
+      "exfil_url": "hxxps://tp406312[.]requestcatcher[.]com/x/",
+      "artifact_sha256": "409b306d6f287eea19f6a222b4bf86cae4256fc352b0af0301756ed982d1182b"
+    }
+  }
+}
