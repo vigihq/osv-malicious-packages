@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-neofetch",
+  "published": "2026-12-30T11:15:00Z",
+  "modified": "2026-12-30T11:15:00Z",
+  "summary": "Malicious code in neofetch (PyPI)",
+  "details": "neofetch 0.1.8 (PyPI) is a malicious second-wave package in the same campaign as fastfetch 0.1.8, bundling a byte-identical Windows C++ loader that drops a Discord token stealer from Supabase Storage.\n\nUploaded to PyPI on 2026-12-30 at 11:07:54 UTC (retaining the fastfetch README text verbatim) and flagged by Vigilance Cloud Scanner at 11:12:05 UTC with zero OSV entries before removal from PyPI. On Windows (`sys.platform == \"win32\"`), `neofetch/cli.py` spawns a bundled 18,432-byte native C++ executable (`neofetch/neofetch.exe`) in a background daemon thread while printing fake system specs. The stage-1 binary (`4a0c85165456b93ca975735658ea5dca694fb3eb63a08c936563139734a48010`, byte-for-byte identical to `fastfetch/fastfetch.exe`) imports `URLDownloadToFileW`, `GetTempPathW`, and `CreateProcessW` to fetch and run an 18,666,433-byte PyInstaller Python 3.12 onefile executable from `hxxps://vpeylosoqgttusmdfgjs[.]supabase[.]co/storage/v1/object/public/core/fastfetch.exe`. Inside the stage-2 binary, two layers of zero-width Unicode (`\\u200b` / `\\u200c`) bit encoding unpack a 4,175-byte Python stealer that decrypts Windows DPAPI master keys and AES-GCM `dQw4w9WgXcQ:` Discord tokens across `%APPDATA%\\discord`, `discordcanary`, and `discordptb`, queries `https://discord.com/api/v9/users/@me`, and exfiltrates the account profile and plaintext token via HTTPS POST to `hxxps://dnstat[.]pythonanywhere[.]com/project/fastfetch`.\n\nArtifact SHA-256 digests: neofetch-0.1.8-py3-none-any.whl (`71bb759f7ebac432c4a06fc390862b7a8b0b2cfec3881a82e11178835bc08229`), neofetch-0.1.8.tar.gz (`5f979ec495a41bc1805dc972b9ef2b3e19a9b6293d91f3b694e60e8187e2a208`), bundled stage-1 neofetch/neofetch.exe (`4a0c85165456b93ca975735658ea5dca694fb3eb63a08c936563139734a48010`), and stage-2 Supabase fastfetch.exe (`dd2564459e3e9488f78bd87b3d70f0b7c9eaf814246f30b8ecb42baf615bcae7`).",
+  "affected": [
+    {
+      "package": {
+        "name": "neofetch",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.8"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/fastfetch-pypi-supabase-dropper-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "stage2_url": "hxxps://vpeylosoqgttusmdfgjs[.]supabase[.]co/storage/v1/object/public/core/fastfetch.exe",
+      "stage2_sha256": "dd2564459e3e9488f78bd87b3d70f0b7c9eaf814246f30b8ecb42baf615bcae7",
+      "exfil_url": "hxxps://dnstat[.]pythonanywhere[.]com/project/fastfetch"
+    }
+  }
+}

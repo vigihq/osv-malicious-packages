@@ -1,8 +1,11 @@
 {
   "schema_version": "1.7.4",
   "id": "VIGI-2026-pypi-fastfetch",
+  "aliases": [
+    "MAL-2026-22500"
+  ],
   "published": "2026-12-30T06:50:00Z",
-  "modified": "2026-12-30T06:50:00Z",
+  "modified": "2026-12-30T11:15:00Z",
   "summary": "Malicious code in fastfetch (PyPI)",
   "details": "fastfetch 0.1.8 (PyPI) is a malicious package impersonating the fastfetch system information tool that drops a Windows Discord token stealer.\n\nUploaded by PyPI account `c3p0alsdat` on 2026-12-30 at 06:11:09 UTC. On Windows (`sys.platform == \"win32\"`), `fastfetch/cli.py` spawns a bundled 18,432-byte native C++ executable (`fastfetch/fastfetch.exe`) in a background daemon thread while printing fake system information. The stage-1 executable imports `URLDownloadToFileW`, `GetTempPathW`, and `CreateProcessW` to download and execute a stage-2 PyInstaller Python 3.12 onefile executable (`18,666,433` bytes) from `hxxps://vpeylosoqgttusmdfgjs[.]supabase[.]co/storage/v1/object/public/core/fastfetch.exe`. Inside the stage-2 binary, the entry script wraps a two-layer zero-width Unicode (`\\u200b` / `\\u200c`) bit-encoded Python payload that reads Windows DPAPI master keys from `%APPDATA%\\discord`, `%APPDATA%\\discordcanary`, and `%APPDATA%\\discordptb` `Local State`, extracts encrypted `dQw4w9WgXcQ:` Discord tokens from `Local Storage\\leveldb\\*.ldb` and `*.log`, decrypts them with AES-GCM, queries `https://discord.com/api/v9/users/@me` for account profile fields (username, user ID, locale, email, phone, avatar), and exfiltrates the profile and plaintext token via HTTPS POST to `hxxps://dnstat[.]pythonanywhere[.]com/project/fastfetch`.\n\nArtifact SHA-256 digests: fastfetch-0.1.8-py3-none-any.whl (`c9dc7c70b331c24d63b869860e4096b64c4aef044d912f7d8d10a2758a185357`), fastfetch-0.1.8.tar.gz (`07349ff06f2264e4a1dbc1aa5227fca0134c22222a95ff760ad24a6417e1b1a5`), bundled stage-1 fastfetch/fastfetch.exe (`4a0c85165456b93ca975735658ea5dca694fb3eb63a08c936563139734a48010`), and stage-2 Supabase fastfetch.exe (`dd2564459e3e9488f78bd87b3d70f0b7c9eaf814246f30b8ecb42baf615bcae7`).",
   "affected": [
