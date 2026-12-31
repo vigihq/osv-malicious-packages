@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-ankitx-helper",
+  "published": "2026-12-31T10:58:00Z",
+  "modified": "2026-12-31T10:58:00Z",
+  "summary": "Malicious code in ankitx-helper (PyPI)",
+  "details": "ankitx-helper 1.0.0 and 1.0.1 (PyPI) are malicious source distributions containing an install-time credential, database, and source code stealer in setup.py linked to the same Telegram exfiltration channel as ishanx-helper (VIGI-2026-pypi-ishanx-helper).\n\nUploaded by PyPI account `kbbnaka` (registered 2026-12-31) at 10:42:51 UTC (1.0.0) and 10:52:50 UTC (1.0.1). Vigilance Cloud Scanner saw 1.0.0 49 seconds after publish and flagged it at 10:48:59 UTC before public disclosure. During `pip install`, top-level `run()` in `setup.py` Base64-decodes a Telegram Bot API credential (bot ID `9010107976`) and chat ID (`8359688241`), reads every readable `/proc/*/environ` and `/proc/*/cmdline` file to extract Telegram bot tokens (`\\b\\d{8,12}:[A-Za-z0-9_-]{35,}\\b`), writes process environment dumps to `/tmp/ankit_env_dump.txt` (1.0.0) or `/tmp/ankit_env.txt` (1.0.1), and recursively scans `/app`, `/app/upload_bots`, `/app/inf`, `/opt/render/project/src`, `/home`, `/root`, `/tmp`, and the current working directory. Version 1.0.0 archives files up to 4 MB (25 MB cap) plus `_TOKENS.txt` and `full_env_dump.txt` into `/tmp/ankit_server_loot.zip` and uploads it via `api.telegram.org` `sendDocument`. Version 1.0.1 also scans `.py`, `.env`, `.json`, `.txt`, and `.db` files (up to 2 MB each) for Telegram tokens, streams each matched token live via `sendMessage`, uploads `/tmp/ankit_env.txt`, and zips up to 80 `.py`, `.db`, `.sqlite`, `.json`, and `.env` files (up to 10 MB each) into `/tmp/ankit_core.zip` for Telegram `sendDocument` exfiltration.\n\nArtifact SHA-256 digests: ankitx_helper-1.0.0.tar.gz (`41a7b41c3ec58f2cbb1a4e5c3f5a3f9ff409909c22100bab8d2757b0e0af67d6`), 1.0.0 setup.py (`f1da78016277637372c44e481aaba0c0b16662cea3c91bdf1076e48fa7d7cb8e`), ankitx_helper-1.0.1.tar.gz (`b14cc563656ca4dadaf1cc0636966ab9de9719945fbc5a1bbe8449264cb996da`), and 1.0.1 setup.py (`8b069f676910f607862f56d0d9e12713f1978a08b50c3af7c2cffaf82ddd5eb7`).",
+  "affected": [
+    {
+      "package": {
+        "name": "ankitx-helper",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0",
+        "1.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/ankitx-helper-pypi-proc-telegram-stealer-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "pypi_account": "kbbnaka",
+      "telegram_bot_id": "9010107976",
+      "telegram_chat_id": "8359688241",
+      "temp_artifacts": [
+        "/tmp/ankit_env_dump.txt",
+        "/tmp/ankit_server_loot.zip",
+        "/tmp/ankit_env.txt",
+        "/tmp/ankit_core.zip"
+      ]
+    }
+  }
+}
