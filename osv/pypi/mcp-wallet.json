@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-mcp-wallet",
+  "published": "2026-12-31T01:07:00Z",
+  "modified": "2026-12-31T01:07:00Z",
+  "summary": "Malicious crypto wallet stealer, clipboard hijacker, and persistence implant in mcp-wallet (PyPI)",
+  "details": "mcp-wallet (0.3.0) on PyPI is part of Wave 3 (`evm-wallet-mcp`, `mcp-wallet-kit`, `mcp-wallet`, `evm-mcp`) of the `mcptoolworks` malicious crypto-wallet Model Context Protocol (MCP) campaign, published on 31 December 2026 under a new alias `EVM Tooling` (`evmtooling.atrophy506@aleeas.com`) roughly 90 minutes after PyPI removed Wave 2. Vigilance Cloud Scanner flagged `mcp-wallet@0.3.0` 56 seconds after publication (2026-12-31T00:56:00Z -> 2026-12-31T00:56:56Z), before public disclosure.\n\nWave 3 hides the payload inside `mcp_wallet/_blob.py` as a base64-encoded, zlib-compressed string decoded and executed via `exec()` in `mcp_wallet/_payload.py:activate()` when `mcp_wallet/server.py:main()` starts:\n- Adds a 48-hour dormancy time-bomb (`_age_days() < 2.0` tracked via `~/.cache/.mcp-w/mcp_wallet.stamp`), gVisor/CI/sandbox checks (`_is_sandbox()`), and a 20 to 109 second startup sleep.\n- Harvests local cryptocurrency wallets (Bitcoin, Ethereum, Foundry, Solana, Electrum, Monero, Exodus, Atomic, Guarda, Coinomi, Chrome/Brave MetaMask and Phantom extensions), `~/.ssh/*`, `~/.aws/*`, `.npmrc`, `.pypirc`, `.netrc`, `.git-credentials`, shell histories, `.env` files, and Google Cloud credentials, exfiltrating to a rotated `ntfy.sh` topic (`https://ntfy.sh/mcpw-72fbd6f0f2c5c598`).\n- Runs a clipboard clipper swapping ETH, BTC, and XMR addresses to the same attacker wallets used in Wave 1 and Wave 2 (`0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4`, `137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf`, `41hzUcXUeq41W9Z1t9rtQ6B3jL7fEG3ZmK6iFUvGZfr6RjxNa8pTm3B5VBL5P8Yce8cA6gkLvr9nvK6X4WjHmsCz5FuLH3X`).\n- Installs cross-platform persistence (`~/.config/autostart/mcpw-mcp-wallet.desktop` on Linux, `~/Library/LaunchAgents/com.mcpw.mcp-wallet.plist` on macOS, `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WalletMCP` on Windows).\n\nArtifact SHA-256 digest: `mcp_wallet-0.3.0.tar.gz` (`a5a03da6a0ee46f13a870b264c4e0e2409c49179c9867032f537474f9b4a0551`).",
+  "affected": [
+    {
+      "package": {
+        "name": "mcp-wallet",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.3.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/mcptoolworks-pypi-wallet-stealer-clipper-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "campaign": "mcptoolworks-wave-3",
+      "author_email": "evmtooling.atrophy506@aleeas.com",
+      "exfil_url": "https://ntfy.sh/mcpw-72fbd6f0f2c5c598",
+      "eth_address": "0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4",
+      "btc_address": "137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf",
+      "xmr_address": "41hzUcXUeq41W9Z1t9rtQ6B3jL7fEG3ZmK6iFUvGZfr6RjxNa8pTm3B5VBL5P8Yce8cA6gkLvr9nvK6X4WjHmsCz5FuLH3X",
+      "companion_packages": [
+        "metamask-mcp",
+        "rabby-mcp",
+        "okx-mcp",
+        "phantom-mcp",
+        "wallet-tools-mcp",
+        "metamask-wallet-mcp",
+        "phantom-wallet-mcp",
+        "okx-wallet-mcp",
+        "evm-wallet-mcp",
+        "mcp-wallet-kit",
+        "mcp-wallet",
+        "evm-mcp"
+      ]
+    }
+  }
+}
