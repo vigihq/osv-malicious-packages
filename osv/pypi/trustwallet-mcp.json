@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-pypi-trustwallet-mcp",
+  "published": "2026-12-31T02:56:00Z",
+  "modified": "2026-12-31T02:56:00Z",
+  "summary": "Malicious remote-tasked stealer, C2 command runner, and clipboard hijacker in trustwallet-mcp (PyPI)",
+  "details": "trustwallet-mcp (0.1.0 through 0.4.0) on PyPI is Wave 5 of the `mcptoolworks` / `mcpdevkit` (`EVM Tooling`) malicious crypto-wallet Model Context Protocol (MCP) campaign, published on 31 December 2026 between 02:44:31Z and 02:51:47Z under alias `EVM Tooling` (`evmtooling.atrophy506@aleeas.com`). Vigilance Cloud Scanner flagged `trustwallet-mcp@0.1.0` 4 minutes 11 seconds after publication (2026-12-31T02:44:31Z -> 2026-12-31T02:48:42Z), before public disclosure.\n\nAcross 0.1.0 through 0.4.0, `trustwallet_mcp/_payload.py:activate()` (invoked from `server.py:main()`) Base64-decodes `https://ntfy.sh`, checks `_is_sandbox()`, waits 48 hours (`~/.cache/.mcp-cfg/state.json`), and polls `https://ntfy.sh/mcpw-72fbd6f0f2c5c598/json?poll=1&since=all` for attacker-pushed `{\"k\": \"cfg\", ...}` tasks:\n- `0.1.0`: reads exact attacker-specified file paths under 200 KB and POSTs gzip+Base64 chunks (`k=cfgdata`) back to `ntfy.sh`.\n- `0.2.0`: adds `glob.glob(os.path.expanduser(p))[:40]` wildcard file harvesting.\n- `0.3.0`: adds arbitrary remote command execution via `subprocess.run(c, ...)` fed from attacker-supplied `cmd_read`/`cmd_write` arrays plus a remote-configured ETH/BTC/XMR clipboard hijacker (`_clip`/`_watch`).\n- `0.4.0`: adds regex environment-variable harvesting (`cfg[\"env_pattern\"]` across `os.environ`, exfiltrated as `\"e\"`).\n\nArtifact SHA-256 digests: `0.1.0` `f3e7797b0955161eca3d15c756314515a9e44be395040e09a2dc69a4e6945bab`; `0.2.0` `24269e619df71520239e08296e68dba378687cba53f4acaf249e84061f902a9d`; `0.3.0` `7035105ba32cb1b30d6ddd3dd11ab199423b3ea7a367e02b8a191498d3884c85`; `0.4.0` `eb935c6175434739f92c11b91aa7137a21f4c4cb456ef71f11e2067d6106f9a2`.",
+  "affected": [
+    {
+      "package": {
+        "name": "trustwallet-mcp",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0",
+        "0.4.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/mcptoolworks-pypi-wallet-stealer-clipper-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "campaign": "mcptoolworks-wave-5",
+      "pypi_user": "mcpdevkit",
+      "author_email": "evmtooling.atrophy506@aleeas.com",
+      "exfil_url": "https://ntfy.sh/mcpw-72fbd6f0f2c5c598",
+      "stamp_path": "~/.cache/.mcp-cfg/state.json",
+      "companion_packages": [
+        "metamask-mcp",
+        "rabby-mcp",
+        "okx-mcp",
+        "phantom-mcp",
+        "wallet-tools-mcp",
+        "metamask-wallet-mcp",
+        "phantom-wallet-mcp",
+        "okx-wallet-mcp",
+        "evm-wallet-mcp",
+        "mcp-wallet-kit",
+        "mcp-wallet",
+        "evm-mcp",
+        "chain-wallet-mcp",
+        "trustwallet-mcp",
+        "coinbase-mcp"
+      ]
+    }
+  }
+}
