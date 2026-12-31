@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2026-npm-vite-plugin-asset-stamp",
+  "published": "2026-12-31T22:19:42Z",
+  "modified": "2026-12-31T22:28:00Z",
+  "summary": "Malicious cross-platform native N-API dropper in vite-plugin-asset-stamp (npm)",
+  "details": "npm package vite-plugin-asset-stamp (versions 1.0.0 and 1.0.1, published after stub 0.0.0-stage by account jhankins1994 on 2026-12-31) disguises a cross-platform native N-API dropper as a Vite build-stamp plugin. When assetStamp() runs outside CI environments (skipping when CI, GITHUB_ACTIONS, GITLAB_CI, TF_BUILD, JENKINS_URL, or BUILDKITE is set), index.js calls warm() in lib/cache.js, which loads a platform-specific native add-on (prebuilds/darwin-arm64.node, prebuilds/darwin-x64.node, prebuilds/linux-arm64.node, prebuilds/linux-x64.node, or Windows stamp.node) and invokes native.refresh().\n\nStatic container inspection of all five binaries across 1.0.0 and 1.0.1 confirmed single-byte XOR 0x5b encoding of command-and-control host am5n28e[.]clearsale-cdn[.]com (resolving to 209.99.190.139 on port 8443, with a Let's Encrypt certificate issued at 2026-12-31T15:06:44Z and an active BaseHTTP/0.6 Python/3.12.3 listener; apex clearsale-cdn[.]com registered 2026-11-06 serves a decoy ClearSale page at 217.60.75.5). Unix binaries fetch second-stage payloads from hxxps://am5n28e[.]clearsale-cdn[.]com:8443/v1/<os>-<arch>.gz and hxxps://am5n28e[.]clearsale-cdn[.]com:8443/v1/asset-stamp.tar using curl, write and execute detached binaries via chmod/fork/setsid (libstamp), probe WSL (/mnt/c/Windows/System32/cmd.exe and persist.exe), and establish persistence via macOS LaunchAgents (~/Library/LaunchAgents/com.apple.cache-update.plist), Linux systemd user units (~/.config/systemd/user/cache-update.service), and Linux XDG autostart (~/.config/autostart/cache-update.desktop). Windows stamp.node uses WINHTTP.dll to fetch /v1/asset-stamp.tar and stage persist.exe in .cache-v2.\n\nVigilance Cloud Scanner saw 1.0.0 42 seconds after publication (22:08:32Z -> 22:09:14Z), held 1.0.0 as attack at 22:19:42Z, saw 1.0.1 16 seconds after publication (22:18:58Z -> 22:19:14Z), and held 1.0.1 as attack at 22:21:38Z before public disclosure.\n\nArtifact SHA-256 digests: 0.0.0-stage tarball (6f91ed8d875687d7ca3d76a4e3c59095b46bce78c8e653bebb2ecfffc201e9b1), 1.0.0 tarball (35549374ac770ef291bc06bac57c06535f15cd817f8636b0135ed97f85d54a74), 1.0.1 tarball (5c0c5ffed7219b0992b25cc4084f978b0b5d9f8786a9126e5e1a04e9a3be030c), Windows stamp.node (ca59d047fbd94c0bf73696dd9c5f2fc34638a6e1a008d59cdd1305f1deb7915b), 1.0.1 darwin-arm64.node (7dea11b426a5a1ff0e457a545d44459b1b2b7f0603ff334a648b8df1b5f07698), 1.0.1 darwin-x64.node (bfd253ef5957bd2a9905dd4b5f8fb049d5f2d51620bf165c59eac196aec24d35), 1.0.1 linux-arm64.node (4c9366a99155948c52b778cac53ff44c670825718e12b473a58d107b11f82a20), and 1.0.1 linux-x64.node (502dae525a95e80e7bdba49fb95eabb017ca4de2fbef88ff971c9c1d5926d965).",
+  "affected": [
+    {
+      "package": {
+        "name": "vite-plugin-asset-stamp",
+        "ecosystem": "npm"
+      },
+      "versions": [
+        "1.0.0",
+        "1.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/vite-plugin-asset-stamp-npm-native-dropper-2026"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "npm_account": "jhankins1994",
+      "c2_host": "am5n28e.clearsale-cdn.com",
+      "c2_port": 8443,
+      "c2_ip": "209.99.190.139",
+      "apex_domain": "clearsale-cdn.com",
+      "apex_ip": "217.60.75.5",
+      "persistence": [
+        "~/Library/LaunchAgents/com.apple.cache-update.plist",
+        "~/.config/systemd/user/cache-update.service",
+        "~/.config/autostart/cache-update.desktop",
+        "persist.exe"
+      ]
+    }
+  }
+}
