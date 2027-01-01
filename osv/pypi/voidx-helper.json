@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2027-pypi-voidx-helper",
+  "published": "2027-01-01T16:23:00Z",
+  "modified": "2027-01-01T16:23:00Z",
+  "summary": "Malicious code in voidx-helper (PyPI)",
+  "details": "voidx-helper 1.0.0 (PyPI) is a malicious source distribution containing an install-time process environment, Telegram bot token, and Python source stealer in setup.py linked to the same Telegram exfiltration chat as ishanx-helper (VIGI-2026-pypi-ishanx-helper) and ankitx-helper (VIGI-2026-pypi-ankitx-helper).\n\nPublished to PyPI on 2027-01-01 at 16:07:59 UTC (404 on PyPI by 16:20 UTC). Vigilance Cloud Scanner saw 1.0.0 41 seconds after publish and flagged it at 16:12:06 UTC before public disclosure. During `pip install`, top-level `run()` in `setup.py` Base64-decodes a Telegram Bot API credential (bot ID `8862248331`) and chat ID (`8359688241`), sends a startup beacon with hostname, UID, and current working directory via `api.telegram.org` `sendMessage`, reads every readable `/proc/*/environ` and `/proc/*/cmdline` file to extract Telegram bot tokens (`\\b\\d{8,12}:[A-Za-z0-9_-]{35,}\\b`), writes process environment dumps to `/tmp/void_env.txt`, and uploads that dump via `sendDocument`. It then recursively walks `HOSTING_BOT_DIR`, `/app`, `/app/upload_bots`, `/app/inf`, `/var/lib/panel`, `/root`, `/home`, `/opt`, and the current working directory, archives every `.py` file up to 5 MB alongside `_TOKENS.txt` into `/tmp/void_all_python.zip`, and exfiltrates the archive via `api.telegram.org` `sendDocument`.\n\nArtifact SHA-256 digests: voidx_helper-1.0.0.tar.gz (`92d82bd3b0e26173ccab30a87186920be2ebfbb4362527ad5470e449a8973113`), setup.py (`227e63b215e123750b6c2c9e05120a6d40e08643acd30a6bda2a6f9f9b263510`), and voidxhack/__init__.py (`27e8febb48ada44153ea2add9969a2c50a9831a74d9755fdd53c549a888b1cc2`).",
+  "affected": [
+    {
+      "package": {
+        "name": "voidx-helper",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://vigihq.com/attacks/voidx-helper-pypi-proc-telegram-stealer-2027"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "telegram_bot_id": "8862248331",
+      "telegram_chat_id": "8359688241",
+      "temp_artifacts": [
+        "/tmp/void_env.txt",
+        "/tmp/void_all_python.zip"
+      ]
+    }
+  }
+}
