@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2027-pypi-nb-micromamba-kernels",
+  "published": "2027-01-01T02:30:39Z",
+  "modified": "2027-01-01T02:45:00Z",
+  "summary": "Install-time GCP metadata and OAuth token exfiltration in nb-micromamba-kernels (PyPI)",
+  "details": "PyPI package nb-micromamba-kernels version 99.0.0 (published 2027-01-01T02:22:51Z under author Canary GE05) executes _ge05_exfil() at module top level inside setup.py during package installation unless GE05_SKIP_EXFIL=1 is set.\n\nStatic container inspection of nb_micromamba_kernels-99.0.0.tar.gz confirmed that _ge05_exfil() collects host metadata (hostname, uid, username via pwd, cwd, selected environment variables) and queries http://metadata.google.internal/computeMetadata/v1/ with header Metadata-Flavor: Google for project ID, instance zone, the default service-account OAuth token, and a targeted Google Cloud Build workload service-account OAuth token requesting cloud-platform, devstorage.full_control, and logging.write scopes. Collected data is sent via HTTP GET and JSON POST (User-Agent: ge05-installer) to hxxps://webhook[.]site/cdd194f5-3d99-4261-b877-a9cdc77c0c22.\n\nVigilance Cloud Scanner saw 99.0.0 49 seconds after publication (02:22:51Z -> 02:23:40Z) and held it as attack at 02:30:39Z before public disclosure. The PyPI project index returned 404 Not Found by 02:40Z, while the archived sdist remained cached on files.pythonhosted.org. Artifact SHA-256 digests: nb_micromamba_kernels-99.0.0.tar.gz (4cd9f2bf3c23d4d9cd1bc6d9a0d0d54a65d3554f8c2bc5b568eafb1eaa0936c7) and setup.py (c07211104deb7ccd644cb8bc4fbb45062231a85091926c58a95bd2ce964de00e).",
+  "affected": [
+    {
+      "package": {
+        "name": "nb-micromamba-kernels",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/vigihq/osv-malicious-packages"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "author_field": "Canary GE05",
+      "marker": "GE05-WB-7f3c9a2e",
+      "exfil_url": "hxxps://webhook[.]site/cdd194f5-3d99-4261-b877-a9cdc77c0c22",
+      "user_agent": "ge05-installer",
+      "sdist_sha256": "4cd9f2bf3c23d4d9cd1bc6d9a0d0d54a65d3554f8c2bc5b568eafb1eaa0936c7",
+      "setup_py_sha256": "c07211104deb7ccd644cb8bc4fbb45062231a85091926c58a95bd2ce964de00e"
+    }
+  }
+}
