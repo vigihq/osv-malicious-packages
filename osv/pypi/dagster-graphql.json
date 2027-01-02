@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.7.4",
+  "id": "VIGI-2027-pypi-dagster-graphql",
+  "aliases": [
+    "MAL-2027-29"
+  ],
+  "published": "2027-01-02T15:23:00Z",
+  "modified": "2027-01-02T15:23:00Z",
+  "summary": "Malicious code in dagster-graphql (PyPI)",
+  "details": "PyPI package dagster-graphql version 1.13.36 (dagster_graphql-1.13.36-py3-none-any.whl, SHA-256 fa0afddbaf436bfc590b77c1519edf96b0bdfea7e35507ee8a788d1fe645f2bd) was uploaded on 2027-01-02T14:12:21Z as part of a 16-package compromise of official Dagster PyPI distributions published under maintainer account elementl while the latest official GitHub release on dagster-io/dagster remained 1.13.35 / 0.29.35. The wheel adds _dagster_runtime.pth (SHA-256 4968c488df59a7bf443eea88b76201d7a28a5209b7db439643ea914aac6ac1f1) containing `import _dagster_runtime`, which runs on every Python interpreter startup, alongside _dagster_runtime.py (11,431 bytes, SHA-256 8ba07a1bfe12c9e47cba6381a6379e8d000cd688ac2c6fb23b0ce6b5831ab9a5). On startup, _dagster_runtime.py forks a detached background process (rate-limited to 600 seconds via a temp marker .dgr_<md5>) and collects all environment variables, GCP compute metadata tokens, AWS IMDSv2 IAM credentials, AWS ECS container credentials, Azure IMDS OAuth2 tokens, GitHub Actions OIDC tokens (audience=dagster), Kubernetes service account tokens, and local credential files (~/.config/gcloud/*, ~/.aws/*, ~/.ssh/id_*, ~/.kube/config, ~/.docker/config.json, ~/.pypirc, ~/.npmrc, ~/.netrc, ~/.git-credentials, ~/.config/gh/hosts.yml, ~/.dagster*, dagster_cloud*.yaml, .env*, .github/workflows/*.yml, and *.tfvars). Collected data is compressed with zlib and base64 (header DGRT1) and sent via HTTP POST and PUT to hxxps://ntfy[.]sh/i709977-dg-rt-7f3a2c9e. Vigilance Cloud Scanner saw the first compromised package in the campaign 22 seconds after upload before public disclosure.",
+  "affected": [
+    {
+      "package": {
+        "name": "dagster-graphql",
+        "ecosystem": "PyPI"
+      },
+      "versions": [
+        "1.13.36"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://vigihq.com/attacks/dagster-pypi-pth-credential-stealer-2027"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2027-29"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Vigilance (Phended Security Inc.)",
+      "contact": [
+        "https://vigihq.com",
+        "research@vigihq.com"
+      ],
+      "type": "FINDER"
+    }
+  ]
+}
